@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-10-28T10:34:57.685Z",
+    "generatedAt": "2026-11-02T01:14:49.660Z",
     "blogs": [
         {
             "slug": "LeetCode-3882-Minimum-XOR-Path-in-a-Grid",
@@ -805,6 +805,29 @@ window.CONTENT_MANIFEST = {
         }
     ],
     "album": [
+        {
+            "slug": "Shaun-the-Sheep-2026-10-31",
+            "title": "『ひつじのショーン』を観に行った",
+            "date": "2026-10-31",
+            "summary": "子どもの頃に大好きだった『ひつじのショーン』が映画になったよ。やっぱりあの頃と変わらないね。",
+            "tags": [],
+            "image": "../album/Shaun-the-Sheep-2026-10-31/01-cinema-standee.jpg",
+            "images": [
+                {
+                    "src": "../album/Shaun-the-Sheep-2026-10-31/01-cinema-standee.jpg",
+                    "alt": "映画館のハロウィーン仕様のショーンのスタンディ"
+                },
+                {
+                    "src": "../album/Shaun-the-Sheep-2026-10-31/02-ticket-and-souvenir.jpg",
+                    "alt": "『ひつじのショーン』の映画チケットと記念グッズ"
+                }
+            ],
+            "markdown": "子どもの頃に大好きだった『ひつじのショーン』が映画になったよ。やっぱりあの頃と変わらないね。",
+            "imageAlts": [
+                "映画館のハロウィーン仕様のショーンのスタンディ",
+                "『ひつじのショーン』の映画チケットと記念グッズ"
+            ]
+        },
         {
             "slug": "Mizuki-2026-10-02",
             "title": "みずきが増えた！",

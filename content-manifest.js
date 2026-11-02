@@ -1,5 +1,5 @@
 window.CONTENT_MANIFEST = {
-    "generatedAt": "2026-10-28T10:34:57.685Z",
+    "generatedAt": "2026-11-02T01:14:49.660Z",
     "blogs": [
         {
             "slug": "LeetCode-3882-Minimum-XOR-Path-in-a-Grid",
@@ -805,6 +805,25 @@ window.CONTENT_MANIFEST = {
         }
     ],
     "album": [
+        {
+            "slug": "Shaun-the-Sheep-2026-10-31",
+            "title": "去看了小羊肖恩",
+            "date": "2026-10-31",
+            "summary": "小时候很喜欢的小羊肖恩出电影了耶，还是熟悉的味道",
+            "tags": [],
+            "image": "album/Shaun-the-Sheep-2026-10-31/01-cinema-standee.jpg",
+            "images": [
+                {
+                    "src": "album/Shaun-the-Sheep-2026-10-31/01-cinema-standee.jpg",
+                    "alt": "影院的小羊肖恩万圣节立牌"
+                },
+                {
+                    "src": "album/Shaun-the-Sheep-2026-10-31/02-ticket-and-souvenir.jpg",
+                    "alt": "小羊肖恩电影票与纪念品"
+                }
+            ],
+            "markdown": "小时候很喜欢的小羊肖恩出电影了耶，还是熟悉的味道"
+        },
         {
             "slug": "Mizuki-2026-10-02",
             "title": "みずき数量增加了！",
