@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, directoryLinks, publicURL } from './jobs-directory.mjs';
+import { classify, directoryLinks, publicURL, eligibleHistory } from './jobs-directory.mjs';
+import { gameEmployer } from './jobs-studios.mjs';
+import { sources } from './jobs-sources.mjs';
 import { plain } from './jobs-fetch.mjs';
 import { parse } from './jobs-parse.mjs';
 
@@ -29,4 +31,26 @@ test('Only normal public HTTPS links are eligible',()=>{
     for(const raw of ['file:///tmp/f','http://127.0.0.1','https://localhost','https://studio.jp:8443/','https://x@studio.jp','javascript:void(0)','https://studio.jp/a.zip'])
         assert.equal(publicURL(raw),undefined);
     assert.equal(publicURL('/new/#list','https://studio.jp').href,'https://studio.jp/new/');
+});
+
+test('Only game employers can qualify, even when a generalist announces a 28卒 role',()=>{
+    assert.equal(classify('2028年度新卒採用 ゲームプログラマー'),'28卒');
+    const accepts = raw => gameEmployer(new URL(raw));
+    for (const raw of ['https://student.dena.com/','https://www.donuts.ne.jp/recruit/',
+        'https://www.cri.co.jp/','https://www.cyberagent.co.jp/','https://aktsk.jp/',
+        'https://other.example.com/','https://www.d4a.co.jp/','https://dwango.snar.jp/'])
+        assert.equal(accepts(raw),false,raw);
+    assert.equal(accepts('https://games.aktsk.jp/recruit/'),true);
+    assert.equal(accepts('https://www.level5.co.jp/recruit/'),true);
+    assert.ok(sources.some(c=>c.id==='cc2'));
+    assert.ok(!sources.some(c=>c.id==='dwango'));
+});
+test('Shared job boards and stale snapshots cannot restore unrelated companies',()=>{
+    const studio = 'https://hrmos.co/pages/aiming/jobs/123';
+    const other = 'https://hrmos.co/pages/aiming-new/jobs/123';
+    const listings = [studio,other,'https://www.cri.co.jp/','https://recruit.jobcan.jp/nhn/job_offers/999']
+        .map(url=>({directory:true,url,stale:true}));
+    listings.push({directory:true,origin:studio,url:other},{directory:true,origin:other,url:studio});
+    assert.deepEqual(eligibleHistory(listings),[listings[0]]);
+    assert.ok(gameEmployer(new URL('https://recruit.jobcan.jp/nhn/job_offers/2274787')));
 });

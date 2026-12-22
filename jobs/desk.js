@@ -216,7 +216,12 @@ $('tasks').onclick = e => {
     const btn = e.target.closest('button');
     if (!btn) return;
     const t = rows[btn.closest('.task').dataset.row];
-    if (btn.matches('.tasktext')) return t.company ? details(company(t.company)) : editor(t);
+    if (btn.matches('.tasktext')) {
+        if (!t.company) return editor(t);
+        const source = company(t.company);
+        if (source) return details(source);
+        return show('已保存的事项', `<p>${h(t.title)}</p><p class="hint">这家公司的招聘信息已移出采集范围。你的个人记录仍然保留。</p>`);
+    }
     show('移除事项', `<p>${h(t.title)}</p><button class="primary" id="remove">确认移除</button>`);
     $('remove').onclick = () => {
         delete state.done[t.id];

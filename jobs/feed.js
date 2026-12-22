@@ -1,5 +1,5 @@
 window.JOBS_FEED = {
-  "checked": "2026-12-22T07:16:08.447Z",
+  "checked": "2026-12-22T07:28:32.234Z",
   "companies": [
     {
       "id": "cc2",
@@ -19,7 +19,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "0e3ab83076a7ded7",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "ganbarion",
@@ -39,7 +39,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "4dafd4bfca615df7",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "ncube",
@@ -72,7 +72,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "8cbef8facb8db9e0",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "nintendo",
@@ -213,7 +213,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "419f0f98e4e715d7",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "square",
@@ -227,7 +227,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "4fc540b7a9a6b0fd",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "bandai",
@@ -252,7 +252,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "762a1d84cd738ee6",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "cygames",
@@ -272,7 +272,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "96cc91021643b78d",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "from",
@@ -286,7 +286,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "a6fbfac902cb411b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "gamefreak",
@@ -306,7 +306,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "b7597be4f00a6bf8",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "konami",
@@ -320,7 +320,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "69bf10e84c70d945",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "events": [],
@@ -344,7 +344,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "8fdd559495ae14ce",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "atlus",
@@ -358,7 +358,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "377d0c74f7dc7f02",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "koei",
@@ -372,7 +372,7 @@ window.JOBS_FEED = {
       "closed": false,
       "events": [],
       "revision": "10c7d2bc74a8d5a7",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "creatures",
@@ -393,7 +393,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "8a7dfe0966af5689",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "goodfeel",
@@ -413,32 +413,7 @@ window.JOBS_FEED = {
         }
       ],
       "revision": "00bdb22b5058e31c",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "dwango",
-      "name": "多玩国",
-      "alias": "Dwango",
-      "url": "https://dwango.snar.jp/index.aspx?id=Qv4M7YhZnTA",
-      "summary": "综合娱乐企业，确认所选技术或设计岗位的业务方向。",
-      "action": "查看 28 卒招聘简章",
-      "headline": "2028年度新卒採用",
-      "roles": "程序开发、美术设计、商务",
-      "closed": false,
-      "events": [
-        {
-          "at": "2027-01-07T23:59",
-          "type": "截止",
-          "title": "工程师与设计岗 · 提交申请材料"
-        },
-        {
-          "at": "2027-01-17T23:59",
-          "type": "截止",
-          "title": "商务岗 · 提交申请材料"
-        }
-      ],
-      "revision": "a920364bad55237c",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c0036905f83fc95a",
@@ -453,7 +428,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "ea255dba0af5ae50",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-a19ecfa1fe0b6bc3",
@@ -468,7 +443,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "e8581fb1979fdb4c",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-16a2c80e17425aca",
@@ -483,7 +458,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "9f81c543e51eb78b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c9dc056a94c3fd79",
@@ -498,7 +473,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "97584c0c28721ef9",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d1e51bbcd99ef41f",
@@ -513,97 +488,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "2da6a2b38dcf0c24",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-9c402dd17ef1ca69",
-      "name": "D・A・G",
-      "alias": "dag-inc.co.jp",
-      "url": "https://www.dag-inc.co.jp/new-graduates/",
-      "origin": "https://www.dag-inc.co.jp/job/new-graduates/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "ca65546d49dfedc5",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-326dc07ce52aeac2",
-      "name": "D4A",
-      "alias": "d4a.co.jp",
-      "url": "https://www.d4a.co.jp/recruit-newgraduates",
-      "origin": "https://www.d4a.co.jp/recruit",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、美术设计",
-      "revision": "752af378aa89aa70",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-d8bbab93cb2a4ede",
-      "name": "DCG Entertainment",
-      "alias": "dcg-e.jp",
-      "url": "https://dcg-e.jp/job/category/new-graduates/",
-      "origin": "https://dcg-e.jp/recruit/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "",
-      "revision": "32b5142564d1f4de",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-42b730b0a158b254",
-      "name": "DeNA",
-      "alias": "student.dena.com",
-      "url": "https://student.dena.com/recruit/",
-      "origin": "https://student.dena.com/recruit/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "872c38c4884ad525",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-243f1645ef00d440",
-      "name": "Donuts",
-      "alias": "donuts.ne.jp",
-      "url": "https://www.donuts.ne.jp/recruit/new_graduate/",
-      "origin": "https://www.donuts.ne.jp/recruit/new_graduate/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发、企划",
-      "revision": "633e726577c6b915",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-756c930117b385fb",
-      "name": "exsa",
-      "alias": "exsa.jp",
-      "url": "https://www.exsa.jp/newgraduate.html",
-      "origin": "https://www.exsa.jp/recruit.html",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计、音效",
-      "revision": "f6b71d46fb7f9b6f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-e54788fe14494773",
@@ -618,7 +503,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划",
       "revision": "8f1bb0a2873177ad",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-397e2dbb13f5fca0",
@@ -633,7 +518,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "0b368b8cb62daf6a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-9b703cd44b683979",
@@ -648,7 +533,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "5168d318235a76f2",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c84ed457ab06ee63",
@@ -663,7 +548,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "83b4547c5ae213a8",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-6facf8cebc8ceddd",
@@ -678,7 +563,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "9dd5bfa4d45e77c1",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-404548d53f4ad4bd",
@@ -693,7 +578,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "0b9eeb1ce4272039",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-36c89ed9df39b9e9",
@@ -708,7 +593,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "e59e742e1bbc4e1a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c179df711f158103",
@@ -723,22 +608,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "6b2681dc594b241b",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-0f8a1f7d8fea8c54",
-      "name": "Mixi",
-      "alias": "mixigroup-recruit.mixi.co.jp",
-      "url": "https://mixigroup-recruit.mixi.co.jp/",
-      "origin": "https://mixigroup-recruit.mixi.co.jp/jobs/?cats=new-graduate&tags=",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "78054b431f71dc64",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-bca13b9b8ca43389",
@@ -753,7 +623,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "89e17012f5532b28",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-7d1712868bdca5b3",
@@ -768,7 +638,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "fb016adabc74cfe1",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-131566fa464929fa",
@@ -783,7 +653,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "727c13b5dc428db9",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-4f04443375b28489",
@@ -798,7 +668,22 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "61bcf2fa1b2643eb",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
+    },
+    {
+      "id": "studio-ce22b060f033a4cd",
+      "name": "SNK",
+      "alias": "snk-corp.co.jp",
+      "url": "https://www.snk-corp.co.jp/recruit/graduaterecruitment/",
+      "origin": "https://www.snk-corp.co.jp/",
+      "directory": true,
+      "cohort": "新卒",
+      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
+      "action": "新卒招聘 · 28 卒待确认",
+      "events": [],
+      "roles": "程序开发、企划、美术设计、音效",
+      "revision": "e51f3b80a9d3f614",
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-0ab8e70c61b99473",
@@ -813,22 +698,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "b4cda5b32bfc38d6",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-4b354c7876e9172d",
-      "name": "Studio51",
-      "alias": "studio51.co.jp",
-      "url": "https://studio51.co.jp/recruit/",
-      "origin": "https://studio51.co.jp/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发、企划",
-      "revision": "3a4bb6cf9ce8a1c1",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-1c3c2606f94b2904",
@@ -843,22 +713,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "d069b29b696e2833",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-b9ab4b9ffe1c681c",
-      "name": "Winning Entertainment Group",
-      "alias": "winning-ent.co.jp",
-      "url": "https://winning-ent.co.jp/recruit/",
-      "origin": "https://winning-ent.co.jp/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计、音效",
-      "revision": "461dce8af417a332",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-3240b6cb8e5e37a4",
@@ -873,7 +728,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划",
       "revision": "7207076e7357a3b8",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-70dd5d54d7814d14",
@@ -888,7 +743,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "e2f7c8efaf10643a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-1928a9c18b2c92b9",
@@ -903,7 +758,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "9ada6e1c6f742a48",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-8d4a8fddb61b275f",
@@ -918,7 +773,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "2c170f55d0548926",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-df4a3d64843ae4f8",
@@ -933,7 +788,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "5bf4bcd5fbfd005d",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d70bf5c619d634cf",
@@ -948,7 +803,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "美术设计",
       "revision": "fe546d44bdad9d86",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-859dec3500de97d1",
@@ -963,7 +818,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "e3d6faa76e9dc389",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-bd7fec43934b1c7a",
@@ -978,37 +833,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划",
       "revision": "ee79a021381b6e89",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-649623072db27d5a",
-      "name": "アドグローブ",
-      "alias": "hrmos.co",
-      "url": "https://hrmos.co/pages/adglobe/jobs/2800600",
-      "origin": "https://hrmos.co/pages/adglobe/jobs/2800600",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "144f2d2ee28909ee",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-32d603c922039b04",
-      "name": "アピリッツ",
-      "alias": "recruit.appirits.com",
-      "url": "https://recruit.appirits.com/new_graduate",
-      "origin": "https://recruit.appirits.com/new_graduate",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "72eb06cbcfbb6c4f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-f2bbf3954297d58d",
@@ -1023,7 +848,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "91d9e911d51d3d6f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d6d01abff0d5a511",
@@ -1038,7 +863,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "ed7a5389ca2a6e9d",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-a950f249199b4fa1",
@@ -1053,7 +878,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "1c427185449215bf",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-5bcc601915e3f4d6",
@@ -1068,7 +893,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "cfec4afad2b495ea",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-e4fda80378d354a6",
@@ -1083,7 +908,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "2955c987e8265618",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-10e58d7221cda2f3",
@@ -1098,7 +923,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "5ee817509e361d52",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-87df6681417acb41",
@@ -1113,7 +938,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "8b989681dd8ac139",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-50a69300b2060ccc",
@@ -1128,7 +953,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "b1ee5d8449181655",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-1ac74449e56d8de4",
@@ -1143,7 +968,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、音效",
       "revision": "548c780e7607989e",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-052b047c4109b390",
@@ -1158,37 +983,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "1c8bcfb5991a0ed4",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-4a5404e7e42e0374",
-      "name": "インフィニットループ",
-      "alias": "infiniteloop.co.jp",
-      "url": "https://infiniteloop.co.jp/recruitment/newgraduates/",
-      "origin": "https://www.infiniteloop.co.jp/recruitment/newgraduates",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、美术设计",
-      "revision": "7f602a1adc5bb3ea",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-b968fa89a846c11e",
-      "name": "ウィザードソフト",
-      "alias": "wizardsoft.co.jp",
-      "url": "https://wizardsoft.co.jp/recruit/index.html",
-      "origin": "https://wizardsoft.co.jp/recruit/index.html",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "",
-      "revision": "0cb80cbcb0bf6c08",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-fa57750e21791749",
@@ -1203,7 +998,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "b065cfab96d68ac0",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-252f2339042c90a7",
@@ -1218,22 +1013,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "37ef3531a1bd730a",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-1c1ece4d04c49464",
-      "name": "エイチーム",
-      "alias": "a-tm.co.jp",
-      "url": "https://www.a-tm.co.jp/recruit/",
-      "origin": "https://www.a-tm.co.jp/recruit/requirements/new",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "",
-      "revision": "3f92131ed8668e20",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-16a02112780314ac",
@@ -1248,7 +1028,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "25401a2062cffdfb",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-1a06b57493f0b4ab",
@@ -1263,7 +1043,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "0dfb804117de0791",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-559c6c65a6f52c3a",
@@ -1278,7 +1058,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "436b6f9ffc5b61eb",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d778acdb439f2a8f",
@@ -1293,7 +1073,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "edb5812a237048be",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-9676683bba1d2473",
@@ -1308,37 +1088,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "64ed6cee5bc6ce52",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-889f0c7c66a72759",
-      "name": "カナバングラフィックス",
-      "alias": "kanaban.com",
-      "url": "https://www.kanaban.com/recruit/jobs/",
-      "origin": "https://www.kanaban.com/recruit",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "",
-      "revision": "7033952652884bd9",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-fb94d39ab6d466e7",
-      "name": "カヤック",
-      "alias": "kayac.com",
-      "url": "https://www.kayac.com/recruit/fresh",
-      "origin": "https://www.kayac.com/recruit/fresh",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "a98218ee8383c648",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-5514f6152a7b8e95",
@@ -1353,7 +1103,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "e2f335e565aca123",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-721c81a2f5db3f75",
@@ -1368,7 +1118,22 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "1daa97ab475f966b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
+    },
+    {
+      "id": "studio-b4247e3b0cdb02f4",
+      "name": "クラップハンズ",
+      "alias": "claphanz.com",
+      "url": "https://claphanz.com/graduation/index.html",
+      "origin": "https://claphanz.com/",
+      "directory": true,
+      "cohort": "新卒",
+      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
+      "action": "新卒招聘 · 28 卒待确认",
+      "events": [],
+      "roles": "程序开发、企划、美术设计",
+      "revision": "c271ab5de7cfe6fe",
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-8192c537b61e4b03",
@@ -1383,7 +1148,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "e0db37cd242c15db",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-df4b6c3019eac779",
@@ -1398,22 +1163,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "525a765143d81b38",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-34a3912ce9210f8a",
-      "name": "クリーク・アンド・リバー社",
-      "alias": "cri.co.jp",
-      "url": "https://www.cri.co.jp/recruit_info/",
-      "origin": "https://www.cri.co.jp/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "",
-      "revision": "687c34699c026b80",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-6530137299bcebbe",
@@ -1428,7 +1178,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "f25c506c9830f185",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-e937f05ed1e867fb",
@@ -1443,7 +1193,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "66dcd3828c4e26d8",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-36cbbbf15bb71db1",
@@ -1458,7 +1208,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "cafbda18f70fa3e2",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-47ce3e8b39561e16",
@@ -1473,7 +1223,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "cd72ae01ac4d1d95",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-23b8eda7a5f4b9c0",
@@ -1488,22 +1238,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "9b80f6d55b6cb646",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-b6daa26cf63bf355",
-      "name": "クロスゲームス",
-      "alias": "cross-games.jp",
-      "url": "https://www.cross-games.jp/recruit/newgraduates.html",
-      "origin": "https://www.cross-games.jp/recruit/newgraduates.html",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "82c4b4a719cdff37",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-961419c316ebe498",
@@ -1518,7 +1253,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "4489e111e61a5a95",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-b72b4dfad3dabd8c",
@@ -1533,7 +1268,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "48bb3349bf3fd0be",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-26fa0926713d4120",
@@ -1548,7 +1283,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "1d558ee3e79322af",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-b776e798575fa0ac",
@@ -1563,7 +1298,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "d5048dc6738ee8ff",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-2e93d02394b008b7",
@@ -1578,37 +1313,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "abdab74fbdc4e1c3",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-5384e3e817cbf0c8",
-      "name": "サイバーエージェント",
-      "alias": "cyberagent.co.jp",
-      "url": "https://www.cyberagent.co.jp/careers/special/students/tech/",
-      "origin": "https://www.cyberagent.co.jp/careers/special/students/tech/",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "1a787c5cac98b793",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-da5a46e2b0db2953",
-      "name": "サイバード",
-      "alias": "cybird.co.jp",
-      "url": "https://www.cybird.co.jp/recruit/graduates/",
-      "origin": "https://www.cybird.co.jp/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "c77f3f726ccffb3f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-0237512b084193ac",
@@ -1623,7 +1328,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "34e9a96f49c6549a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-3e72db36062ee08f",
@@ -1638,7 +1343,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "ab91d677cf815013",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-bf027aadbdd53dc6",
@@ -1653,22 +1358,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、音效",
       "revision": "351c6ddef6d68b37",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-1bd7f3bec5af35fd",
-      "name": "サン電子",
-      "alias": "sun-denshi.co.jp",
-      "url": "https://www.sun-denshi.co.jp/recruit/fresh/",
-      "origin": "https://www.sun-denshi.co.jp/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、美术设计",
-      "revision": "51a9e5facf46efa3",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-12442cf1cd34fe26",
@@ -1683,7 +1373,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "a645c0e86bc8a9ad",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-7b3a9d748b414ab8",
@@ -1698,7 +1388,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "0565d54e8880a2e6",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-406e41081225cb65",
@@ -1713,7 +1403,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "e51cda3bc97f001f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-2af64ea8b2c0cf66",
@@ -1728,7 +1418,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "be294d64e39e2133",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-b473c2294f90b69f",
@@ -1743,7 +1433,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "5e8c6de66e85a98f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-5f4ff368b7228031",
@@ -1758,22 +1448,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "79c038252f3da2e1",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-9d46222c0cf80bb6",
-      "name": "シフォン",
-      "alias": "c4on.jp",
-      "url": "https://c4on.jp/recruit/newgraduates/",
-      "origin": "https://c4on.jp/recruit/newgraduates",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "45205a79947c7513",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-15b04978ac7d660d",
@@ -1788,7 +1463,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "a7b935b7f721f98f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-6b7a23774010520a",
@@ -1803,7 +1478,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "18e3c5cb3f7309af",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d67141673f1a7d02",
@@ -1818,7 +1493,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "b24a5394915da039",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-f9ac40da2262616c",
@@ -1833,7 +1508,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计、音效",
       "revision": "7933e00acf4fac05",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-aff70ae06b724a87",
@@ -1848,7 +1523,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "ba858ff07d55db67",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-ca1e0c6682700f44",
@@ -1863,7 +1538,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "5280e887bc9ddb3d",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-71121145757ab581",
@@ -1878,7 +1553,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "9c131d734a819297",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-ccfa347626eac869",
@@ -1893,7 +1568,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "c43777de55d536ec",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-87a212df6b75fb7e",
@@ -1908,7 +1583,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "abfc5cf5e1c591aa",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-132d864e49c73e6f",
@@ -1923,7 +1598,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "f9277f06e6209285",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-fbf6b34aada5de6d",
@@ -1938,7 +1613,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "5fbc99d2ccb88d96",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-50c9fccd41549ec9",
@@ -1953,7 +1628,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "50dcd554b824436b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-7b68f7557edfa782",
@@ -1968,7 +1643,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "85285837b6460b0f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-d6e6babd128c770d",
@@ -1983,7 +1658,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "06e84914ad243f04",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-266c38e929cd590a",
@@ -1998,22 +1673,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "e36a8cb28ea39444",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-187af3f55539a0ca",
-      "name": "トゥエンティイレブン",
-      "alias": "2011.co.jp",
-      "url": "https://2011.co.jp/recruit/index.html",
-      "origin": "https://2011.co.jp/recruit/index.html",
-      "directory": true,
-      "cohort": "28卒",
-      "summary": "官网提及 28 卒，请核对职种、投递状态和个人页面的截止时间。",
-      "action": "查看 28 卒招聘信息",
-      "events": [],
-      "roles": "美术设计",
-      "revision": "8521b5530c190a35",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-636e55fb770a3831",
@@ -2028,7 +1688,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "680e9ca66359de05",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-0be49b41b0242c4a",
@@ -2043,7 +1703,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "c2d674211706eedf",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-b320de4f81436433",
@@ -2058,7 +1718,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划、美术设计",
       "revision": "af066a9abaa9ed6c",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-709fdbe87429b792",
@@ -2073,7 +1733,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "3ff1a9a733c3ef43",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-4ce4918ab4dbde5e",
@@ -2088,7 +1748,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "90d7542baeed8e28",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-640073c9f5704f99",
@@ -2103,7 +1763,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "732329a21f3cdc02",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-525d6eef1b971c8f",
@@ -2118,7 +1778,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "2876a0a8613257df",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-6c78e2be2cdaa1d1",
@@ -2133,7 +1793,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "ba5d45c6e4c97cdc",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-2cbf2d96ab28ddf7",
@@ -2148,7 +1808,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "4bd21f3e3f0bfc4b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-263dd089ded30ee4",
@@ -2163,7 +1823,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "5f675816adbf40b0",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-ab891f54db8f1ea3",
@@ -2178,7 +1838,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "1d5744614589b71f",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-1aea6987767cd319",
@@ -2193,7 +1853,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "5672c9669f54e023",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-4640dd5c28f196b4",
@@ -2208,7 +1868,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "722fe3218600a821",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-98d3e0eeeac7ae1d",
@@ -2223,7 +1883,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划",
       "revision": "ffdf3a0dae1a0e31",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-b148223257dd5f57",
@@ -2238,7 +1898,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计、音效",
       "revision": "9d7fcdb7dd183174",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-61dfb9827512fa54",
@@ -2253,7 +1913,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "1b95a076f5667ece",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-3546963f6f679378",
@@ -2268,7 +1928,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划",
       "revision": "5a4fcd3e3b7152ec",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-4e0398eff0980479",
@@ -2283,7 +1943,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "6b680479cedbdabf",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-6b1dfe4a7c373334",
@@ -2298,7 +1958,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "美术设计",
       "revision": "ce94ff4a59929c13",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-05801c628693bc38",
@@ -2313,7 +1973,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "f0be563d0ea48f24",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-2bc54032d3935a53",
@@ -2328,7 +1988,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "f88ad16d88ea1d40",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-8631ee34825d31a0",
@@ -2343,7 +2003,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "bbedbf7a62d57aee",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-76234749ec4b1ee4",
@@ -2358,22 +2018,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "4b9f65de1cd46b6d",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-741e6b32211f4187",
-      "name": "フリュー",
-      "alias": "furyu.jp",
-      "url": "https://www.furyu.jp/recruit/fresh/",
-      "origin": "https://www.furyu.jp/recruit/newgrad/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "8cd15baa0f3c4c5a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-86e068877c01ccd7",
@@ -2388,7 +2033,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "d89be242e28a689a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-3ae25b90da7b8ab4",
@@ -2403,7 +2048,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "9259e43719378bd7",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-cb07295d286523b1",
@@ -2418,22 +2063,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "5195a982d5d9e9c0",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-665023ff2b8777bf",
-      "name": "ポリゴンマジック",
-      "alias": "polygon-saiyo.com",
-      "url": "https://polygon-saiyo.com/job-category/new-graduate/",
-      "origin": "https://polygon-saiyo.com/job-category/new-graduate",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "6ae0bcd9e23166f4",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-f9fa17268193918e",
@@ -2448,7 +2078,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "2a703155df752f18",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-2d862f61c48ac9fd",
@@ -2463,22 +2093,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计、音效",
       "revision": "7146b0a5c68378ad",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-f552b87ef9a6256a",
-      "name": "マイティークラフト",
-      "alias": "m-craft.com",
-      "url": "https://www.m-craft.com/recruit/recruit.html",
-      "origin": "https://www.m-craft.com/",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "14ea907e9d7816ce",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-49123d118c940a19",
@@ -2493,7 +2108,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划、美术设计",
       "revision": "6ad9a082773242fd",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c4cc72f143c666af",
@@ -2508,7 +2123,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "4e77e922c08e3815",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-a97f13a39ba60459",
@@ -2523,7 +2138,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "企划、美术设计",
       "revision": "cda044c04c4893a3",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c3014fe2ddadc7dc",
@@ -2538,7 +2153,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "16b2df16612c23ad",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-38ea9b5b679a4d28",
@@ -2553,7 +2168,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "d389fc6bf0fa7648",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c4429940efd428dd",
@@ -2568,22 +2183,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "257c950deb27bd1b",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-e464c057be300d1e",
-      "name": "モンスターズエッグ",
-      "alias": "monstersegg.recruitment.jp",
-      "url": "https://monstersegg.recruitment.jp/newgraduate/job/",
-      "origin": "https://monstersegg.recruitment.jp/ng_job_detail/id=671",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发",
-      "revision": "b8c04e6a499fef79",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-234c8da846db9f15",
@@ -2598,7 +2198,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "13fc3698ca246c7a",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-ba27bf29bd6b4553",
@@ -2613,7 +2213,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "06e9aade46169487",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-49b1e483a90e3bf6",
@@ -2628,7 +2228,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、美术设计",
       "revision": "61348ad8ebac55a6",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-5b12143165c858ba",
@@ -2643,7 +2243,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "a1e04006ed55266e",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-cc1ef4f710b84f37",
@@ -2658,7 +2258,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发",
       "revision": "0e03d640289d93d2",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-35c6860b14fa372c",
@@ -2673,22 +2273,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "681dece569df4469",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-19e4719eec367677",
-      "name": "リンクトブレイン",
-      "alias": "linkedbrain.jp",
-      "url": "https://linkedbrain.jp/recruit/student/",
-      "origin": "https://linkedbrain.jp/recruit/student",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "程序开发、企划、美术设计",
-      "revision": "b63b4270dd4b451b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-83521e5c3d55ff13",
@@ -2703,22 +2288,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "程序开发、企划、美术设计",
       "revision": "e2a5726c04601ffe",
-      "checked": "2026-12-22T07:16:08.447Z"
-    },
-    {
-      "id": "studio-aca4c204e089ca0a",
-      "name": "レベルアップ",
-      "alias": "lvup-web.com",
-      "url": "https://www.lvup-web.com/recruit",
-      "origin": "https://www.lvup-web.com/recruit",
-      "directory": true,
-      "cohort": "新卒",
-      "summary": "官网有新卒招聘相关内容，暂未确认 28 卒日程。请核对招聘年份和受理状态。",
-      "action": "新卒招聘 · 28 卒待确认",
-      "events": [],
-      "roles": "美术设计",
-      "revision": "fc9c3261cf9d263b",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-4098575bf8506f68",
@@ -2733,7 +2303,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "c4a750621f84e270",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-c9a1bcb905c4ff7e",
@@ -2748,7 +2318,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "78be28c96f0451f8",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     },
     {
       "id": "studio-9e4d2229ac8c131b",
@@ -2763,7 +2333,7 @@ window.JOBS_FEED = {
       "events": [],
       "roles": "",
       "revision": "804c416d0efb6ec6",
-      "checked": "2026-12-22T07:16:08.447Z"
+      "checked": "2026-12-22T07:28:32.234Z"
     }
   ]
 };

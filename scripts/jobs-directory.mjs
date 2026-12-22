@@ -4,6 +4,7 @@ import { isIP, BlockList } from 'node:net';
 import { createHash } from 'node:crypto';
 import { plain } from './jobs-fetch.mjs';
 import { sources } from './jobs-sources.mjs';
+import { gameEmployer } from './jobs-studios.mjs';
 
 // Directories provide leads only. All published evidence comes from employer pages.
 const directories = [
@@ -13,10 +14,7 @@ const directories = [
 const leads = [
     ['NHN PlayArt','https://recruit.jobcan.jp/nhn/job_offers/2274787'],
     ['コロプラ','https://i.colopl.co.jp/recruit/graduate/'],
-    ['サイバーエージェント','https://www.cyberagent.co.jp/careers/special/students/tech/'],
-    ['DeNA','https://student.dena.com/recruit/'],
     ['ケーツー','https://k2-games.snar.jp/jobboard/detail.aspx?id=P5CFTVOifvs'],
-    ['アドグローブ','https://hrmos.co/pages/adglobe/jobs/2800600'],
     ['Aiming','https://hrmos.co/pages/aiming/jobs/2210232845074915330'],
     ['サクセス','https://recruit.jobcan.jp/success-corp/job_offers/2340391'],
     ['Yostar','https://yostar.snar.jp/'],
@@ -67,7 +65,8 @@ async function page(url, redirects=2) {
     if (response.statusCode !== 200 || !/text\/html|application\/xhtml/i.test(response.headers['content-type'] || '')) {
         response.destroy();
         const next = response.headers.location && publicURL(response.headers.location,url);
-        if (redirects && next && response.statusCode >= 300 && response.statusCode < 400 && family(next) === family(url))
+        if (redirects && next && response.statusCode >= 300 && response.statusCode < 400 && family(next) === family(url)
+            && (!gameEmployer(url) || gameEmployer(next)))
             return page(next,redirects-1);
         throw Error('Page unavailable');
     }
@@ -107,7 +106,7 @@ function nextLink(html,url,seen) {
     return links(html).flatMap(([label,href]) => {
         if (!href || href.startsWith('#')) return [];
         const next = publicURL(href,url);
-        if (!next || family(next) !== family(url) || seen.has(next.href)) return [];
+        if (!next || !gameEmployer(next) || family(next) !== family(url) || seen.has(next.href)) return [];
         if (/中途|アルバイト|キャリア採用|経験者採用|第二新卒|個人情報|プライバシー|20(?:1\d|2[0-6])年/.test(label) ||
             /mid[-_]?career|[\/_-]career[\.\/]|arbeit|part[-_]?time|mid-level|recruit_mid|\/faq\//i.test(next.pathname)) return [];
         const score = cohort.test(label) ? 5 : /新卒|新規学卒|fresh|graduate/i.test(label) ? 4 :
@@ -135,18 +134,25 @@ async function inspect(start) {
     }
     return best;
 }
+export function eligibleHistory(old) {
+    return old.filter(c=>{
+        if (!c.directory) return false;
+        const origin = publicURL(c.origin || c.url), listing = publicURL(c.url);
+        return origin && listing && gameEmployer(origin) && gameEmployer(listing) && family(origin) === family(listing);
+    });
+}
 export async function discover(old,checked) {
     const found = await Promise.all(directories.map(async link=>{
         try { return directoryLinks((await page(new URL(link))).html); }
         catch { console.warn('Directory unavailable:',link); return []; }
     }));
-    const known = old.filter(c=>c.directory);
+    const known = eligibleHistory(old);
     const byHost = new Map(), names = new Set(excluded);
     const queue = [];
     function add(name,raw,previous) {
         const url = publicURL(raw);
         const key = normalized(name);
-        if (!url || !key || names.has(key) || existingHosts.has(family(url)) || byHost.has(family(url))) return;
+        if (!url || !gameEmployer(url) || !key || names.has(key) || existingHosts.has(family(url)) || byHost.has(family(url))) return;
         names.add(key);
         byHost.set(family(url),name);
         const id = previous?.id || 'studio-'+createHash('sha256').update(family(url)).digest('hex').slice(0,16);
@@ -154,7 +160,7 @@ export async function discover(old,checked) {
     }
     for (const [name,url] of [...leads,...found.flat()]) {
         const host = publicURL(url);
-        if (host) add(name,url,known.find(c=>normalized(c.name)===normalized(name) || family(new URL(c.origin || c.url))===family(host)));
+        if (host && gameEmployer(host)) add(name,url,known.find(c=>family(new URL(c.origin || c.url))===family(host)));
     }
     for (const c of known) add(c.name,c.origin || c.url,c);
     const candidates = queue.slice(0,500);

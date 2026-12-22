@@ -15,5 +15,4 @@ export const sources = [
     ['koei', '光荣特库摩', 'Koei Tecmo', 'https://www.koeitecmo.co.jp/recruit/graduate/entry.html', '区分实习与正式选考，按毕业年份选择入口。'],
     ['creatures', 'Creatures', 'クリーチャーズ', 'https://creatures-recruit.snar.jp/jobboard/detail.aspx?id=mb8iHaOO0xWBPxfcL2YJNw', '登记后通过个人页面报名选考、预约说明会。'],
     ['goodfeel', 'Good-Feel', 'グッド・フィール', 'https://www.good-feel.co.jp/news/20261207_01.php', '查看新卒报名公告及各岗位的申请入口。'],
-    ['dwango', '多玩国', 'Dwango', 'https://dwango.snar.jp/index.aspx?id=Qv4M7YhZnTA', '综合娱乐企业，确认所选技术或设计岗位的业务方向。']
 ].map(([id, name, alias, url, summary]) => ({ id, name, alias, url, summary }));
