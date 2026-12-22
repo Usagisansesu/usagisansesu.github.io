@@ -93,11 +93,14 @@ function renderTasks() {
         const checked = !!state.done[t.id];
         if (tab !== 'all' && checked !== (tab === 'done')) return '';
         const c = company(t.company);
+        const pinned = t.company && !checked && state.manual.some(row => row.id === t.id);
+        const latest = pinned && c?.events.find(e => Planner.sameStep(Planner.key(c,e),t.id));
+        const retention = pinned ? ' · 已保留' + (latest && latest.at !== t.at ? ' · 官网改为 ' + h(fullDate(latest.at)) : '') : '';
         const late = t.at && Planner.expired(t, now) && !checked;
         const when = t.at ? (late ? '已过期 ' : '') + (t.at.slice(0,4) === now.slice(0,4) ? dateLabel(t.at) : fullDate(t.at)) : '未设日期';
         return `<div class="task ${checked ? 'done' : ''}" data-row="${i}">
           <input type="checkbox" aria-label="${h((c?.name || '') + ' ' + t.title)}" ${checked?'checked':''}>
-          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${c ? h(c.name) + ' <i></i> ' : ''}<time class="${late || t.at?.startsWith(now.slice(0,10)) ? 'urgent' : ''}">${when}</time>${c?.stale ? ' · 需核对' : ''}</span></button>
+          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${c ? h(c.name) + ' <i></i> ' : ''}<time class="${late || t.at?.startsWith(now.slice(0,10)) ? 'urgent' : ''}">${when}</time>${retention}${c?.stale ? ' · 需核对' : ''}</span></button>
           <button class="remove" title="移除事项" aria-label="移除 ${h(t.title)}">×</button>
         </div>`;
     }).join('') || '<p class="blank">' + (tab === 'done' ? '勾选完成的事项会出现在这里。' : '目前没有待办事项。') + '</p>';
@@ -128,10 +131,13 @@ function details(c) {
     const review = { title:c.action, id:c.id+'/review/'+(c.revision || 'manual'), company:c.id };
     const choices = [...events.map(e => ({...e, id:Planner.key(c,e), company:c.id})), review];
     const buttons = choices.map((t,i) => {
-        const added = rows.some(row => row.id === t.id);
+        const saved = rows.find(row => Planner.sameStep(row.id,t.id));
+        const done = saved && state.done[saved.id];
+        const pinned = saved && state.manual.some(row => row.id === saved.id);
+        const label = done ? '已完成' : pinned ? '已保留' : saved ? '保留事项' : '＋ 加入';
         return `<div class="choice"><span>${h(t.title)}
             <small>${t.start ? h(fullDate(t.start)) + ' 起 → ' : ''}${t.at ? h(fullDate(t.at)+' '+t.type) : '无固定时间'}</small></span>
-            <button data-add="${i}" ${added ? 'disabled' : ''}>${added ? '已加入' : '＋ 加入'}</button></div>`;
+            <button data-add="${i}" ${done || pinned ? 'disabled' : ''}>${label}</button></div>`;
     }).join('');
     show(c.name, `<div class="line"><span>${h(c.alias)}</span>${official(c,'招聘官网')}</div>
         <p>${h(c.summary)}</p>
@@ -140,15 +146,16 @@ function details(c) {
         ${c.changed ? '<br>页面最近变动 ' + fullDate(Planner.jst(new Date(c.changed))) : ''}</p>
         ${c.closed ? '<p>官网显示本届报名已结束。</p>' : ''}
         ${!events.length && c.events.length ? '<p>已收录日程均已过期，请查看官网的后续安排。</p>' : ''}
+        <p class="hint">「保留事项」和「＋ 加入」都会保存这条日程，官网更新或过期后仍会留在清单中。</p>
         ${buttons}`);
     $('detail').querySelectorAll('[data-add]').forEach(btn => btn.onclick = () => {
         const t = choices[btn.dataset.add];
-        state.hidden = state.hidden.filter(id => id !== t.id);
-        if (!Planner.tasks(feed.companies,state,now).some(r => r.id === t.id)) state.manual.unshift(t);
+        state.hidden = state.hidden.filter(id => !Planner.sameStep(id,t.id));
+        if (!state.manual.some(r => Planner.sameStep(r.id,t.id)) &&
+            !Object.keys(state.done).some(id => Planner.sameStep(id,t.id))) state.manual.unshift(t);
+        $('popup').close();
         save();
         mode('tabs','all');
-        btn.disabled = true;
-        btn.textContent = '已加入';
     });
 }
 
@@ -177,7 +184,7 @@ function editor(t) {
 function sources() {
     const good = feed.companies.filter(c => !c.stale).length;
     show('数据源', `<p>最近检查 ${fullDate(Planner.jst(new Date(feed.checked)))} JST，共成功读取 ${good} / ${feed.companies.length} 家。</p>
-    <p class="hint">每家自动加入最近一项日程，未列出时间的公告请核对官网。点击厂商查看其他批次。登录后可在手机和电脑间同步个人清单。</p>
+    <p class="hint">每家默认加入最近一项日程。勾选完成厂商的 ES 后，不再自动加入该公司的其他 ES。可在厂商详情中手动加入其他批次，或保留重要日程。个人通知请以官网和邮件为准。</p>
     ${feed.companies.map(c => `<div class="choice">${official(c,h(c.name))}<span>${c.stale ? '读取失败' : '已读取'}</span></div>`).join('')}`);
 }
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
