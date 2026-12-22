@@ -1,5 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { sources } from './jobs-sources.mjs';
+import { parse } from './jobs-parse.mjs';
+import { createHash } from 'node:crypto';
 
 // Only the two transfer steps in Actions have the scoped publisher credential.
 const token = process.env.JOBS_FEED_PUBLISHER;
@@ -30,10 +32,32 @@ async function request(method, body) {
     if (rows.length!==1) throw Error('Expected one protected feed');
     return check(rows[0].payload);
 }
+async function checkFalcom(payload) {
+    const old = payload.companies.find(c=>c.id==='falcom');
+    if (!old?.stale) return;
+    try {
+        // This authenticated helper only reads the two fixed official pages.
+        const response = await fetch(url+'/functions/v1/jobs-falcom-check',{
+            method:'POST',redirect:'error',signal:AbortSignal.timeout(26000),
+            headers:{apikey:key,'x-region':'ap-northeast-1','x-feed-publisher':token}
+        });
+        if (!response.ok) throw Error('Regional check HTTP '+response.status);
+        const {text} = await response.json();
+        const data = parse('falcom',text);
+        const revision = createHash('sha256').update(text).digest('hex').slice(0,16);
+        if (old.revision && old.revision!==revision) old.changed = payload.checked;
+        Object.assign(old,data,{revision,checked:payload.checked});
+        delete old.stale;
+        console.log('Regional check succeeded');
+    } catch (error) {
+        console.warn('Retained last verified record.',error.message.startsWith('Regional check HTTP')?error.message:'');
+    }
+}
 if (process.argv[2]==='pull') {
     await writeFile(file,JSON.stringify(await request('GET')),{mode:0o600});
 } else if (process.argv[2]==='push') {
     const payload = check(JSON.parse(await readFile(file,'utf8')));
+    await checkFalcom(payload);
     await request('PATCH',JSON.stringify({payload}));
     const saved = await request('GET');
     if (saved.checked!==payload.checked) throw Error('Saved timestamp mismatch');
