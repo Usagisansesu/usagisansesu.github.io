@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9dfff">
+  <title>28卒 游戏求职手帐 · うさうさ</title>
+  <link rel="preload" href="../src/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="pad.svg">
+  <link rel="stylesheet" href="../retro.css">
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="feed.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="config.js"></script>
+  <script defer src="notebook.js"></script>
+  <script defer src="desk.js"></script>
+  <script defer src="account.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><img src="pad.svg" width="40" height="30" alt="">うさうさの就活室</div>
+      <span id="clock"></span>
+      <button id="sources"><span data-icon="database"></span>数据源</button>
+      <button id="account">登录同步</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="banner">
+      <div class="intro">
+        <h1><span>28卒</span> 游戏求职手帐</h1>
+        <div class="status">日本游戏厂商 <b id="count"></b><i></i><span id="sync" role="status"></span></div>
+      </div>
+      <img src="sky.svg" class="scene" alt="">
+    </div>
+    <nav aria-label="面板切换"><a href="#list">招聘动态</a><a href="#todo">我的待办</a></nav>
+    <div id="warning" role="alert" hidden></div>
+    <div class="columns">
+      <section class="frame" id="list">
+        <div class="bar">
+          <h2><span data-icon="case"></span>招聘动态</h2>
+          <span class="stripes"></span><span id="result"></span>
+        </div>
+        <div class="paper">
+          <div class="tools">
+            <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索厂商、职种…" aria-label="搜索厂商、职种"></label>
+            <select id="sort" aria-label="排序"><option value="date">日程优先</option><option value="change">变动优先</option><option value="name">厂商名称</option></select>
+          </div>
+          <div class="filters" id="filters">
+            <button data-mode="all" aria-pressed="true">全部</button>
+            <button data-mode="截止">申请截止</button>
+            <button data-mode="开放">报名开放</button>
+            <button data-mode="说明会">说明会</button>
+            <button data-mode="star"><span data-icon="star"></span>关注</button>
+          </div>
+          <div id="cards"></div>
+          <div class="pager"><button id="prev" aria-label="上一页">◀</button><div id="pages"></div><button id="next" aria-label="下一页">▶</button></div>
+        </div>
+      </section>
+      <section class="frame" id="todo">
+        <div class="bar">
+          <h2><span data-icon="note"></span>我的待办</h2>
+          <span class="stripes"></span><button id="add">＋ 新建事项</button>
+        </div>
+        <div class="paper">
+          <div class="meter"><span data-icon="heart"></span>完成进度 <span class="track"><span id="fill"></span></span><span id="progress"></span></div>
+          <div class="filters" id="tabs">
+            <button data-mode="all" aria-pressed="true">全部</button>
+            <button data-mode="open">未完成</button>
+            <button data-mode="done">已完成</button>
+          </div>
+          <div id="tasks"></div>
+          <div class="foot"><span data-icon="save"></span><span id="storage" role="status">保存在当前浏览器</span><button id="manage">同步设置</button></div>
+        </div>
+      </section>
+    </div>
+    <footer>日程均为日本时间（JST），申请条件与截止时间请以厂商官网为准。</footer>
+  </main>
+  <dialog id="popup" class="frame" aria-labelledby="heading">
+    <div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+    <div class="paper detail" id="detail"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript 查看招聘信息和待办清单。</noscript>
+</body>
+</html>

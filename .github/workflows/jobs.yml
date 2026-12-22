@@ -1,0 +1,44 @@
+name: Refresh recruitment feed
+on:
+  schedule:
+    - cron: '10 23 * * *' # 08:10 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: jobs-feed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Check collector and restore last public snapshot
+        run: |
+          node --test scripts/jobs.test.mjs
+          if [[ -n "$(git ls-remote --heads origin refs/heads/jobs-data)" ]]; then
+            git fetch origin refs/heads/jobs-data:refs/remotes/origin/jobs-data
+            git show origin/jobs-data:feed.json > jobs/feed.json
+          fi
+      - name: Collect public listings
+        run: node scripts/update-jobs.mjs --json
+      - name: Publish only feed.json to the data branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git show-ref --verify --quiet refs/remotes/origin/jobs-data; then
+            parent=(-p origin/jobs-data)
+          fi
+          blob=$(git hash-object -w jobs/feed.json)
+          tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh public graduate recruiting listings")
+          git push origin "$commit:refs/heads/jobs-data"
