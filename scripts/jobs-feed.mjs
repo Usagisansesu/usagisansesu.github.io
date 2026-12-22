@@ -16,12 +16,16 @@ function check(feed) {
     return feed;
 }
 async function request(method, body) {
-    const response = await fetch(url+'/rest/v1/jobs_feed?select=payload&payload=not.is.null',{
+    // PostgREST includes the primary key in UPDATE RETURNING even with
+    // select=payload. The collector deliberately has no access to owner_id.
+    const query = method==='GET' ? 'select=payload' : 'payload=not.is.null';
+    const response = await fetch(url+'/rest/v1/jobs_feed?'+query,{
         method, redirect:'error', signal:AbortSignal.timeout(30000),
-        headers:{apikey:key,'x-feed-publisher':token,'Content-Type':'application/json',Prefer:'return=representation'},
+        headers:{apikey:key,'x-feed-publisher':token,'Content-Type':'application/json',Prefer:'return=minimal'},
         body
     });
     if (!response.ok) throw Error('Feed transfer HTTP '+response.status);
+    if (method==='PATCH') return;
     const rows = await response.json();
     if (rows.length!==1) throw Error('Expected one protected feed');
     return check(rows[0].payload);
@@ -30,7 +34,8 @@ if (process.argv[2]==='pull') {
     await writeFile(file,JSON.stringify(await request('GET')),{mode:0o600});
 } else if (process.argv[2]==='push') {
     const payload = check(JSON.parse(await readFile(file,'utf8')));
-    const saved = await request('PATCH',JSON.stringify({payload}));
+    await request('PATCH',JSON.stringify({payload}));
+    const saved = await request('GET');
     if (saved.checked!==payload.checked) throw Error('Saved timestamp mismatch');
     console.log('Verified snapshot:',saved.companies.length,'companies');
 } else throw Error('Specify pull or push');
