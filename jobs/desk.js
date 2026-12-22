@@ -7,27 +7,15 @@ const dateText = at => at.slice(5,10).replace('-', '/') + (at.length > 10 ? ' ' 
 const fullDate = at => at.slice(0, 5).replace('-', '/') + dateText(at);
 const symbols = { nintendo:'mushroom', bandai:'star', goodfeel:'flower', gamefreak:'alien', dwango:'gem', cygames:'heart', from:'alien', konami:'heart', sega:'gem', koei:'mushroom', atlus:'star', creatures:'flower', square:'gem', capcom:'star' };
 const pageSize = 5;
-let state, feed = window.JOBS_FEED, now, cards, rows, filter = 'all', tab = 'all', page = 1;
+let state, feed, now, cards, rows, filter = 'all', tab = 'all', page = 1;
 let toastTimer;
 
-function warn() {
-    $('warning').hidden = false;
-    $('warning').textContent = '浏览器存储不可用。当前修改仅在本页有效。';
-    $('storage').textContent = '未保存';
-}
+// A previous local notebook is available only for a deliberate owner import.
 function load() {
-    let data;
-    try {
-        data = Notebook.read(JSON.parse(localStorage.getItem(storageKey)) || empty());
-        if (Notebook.linkLegacy(data,feed.companies)) localStorage.setItem(storageKey,JSON.stringify(data));
-    } catch { warn(); }
-    return data || empty();
+    return Notebook.read(JSON.parse(localStorage.getItem(storageKey)) || empty());
 }
 function save() {
-    if (window.JobsAccount?.active()) return JobsAccount.save();
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-    catch { warn(); }
-    render();
+    return window.JobsAccount?.save();
 }
 function notice(text) {
     $('toast').textContent = text;
@@ -57,7 +45,7 @@ function renderCards() {
         if (cohort === '28' && (c.stale || !c.checked || c.cohort === '新卒')) continue;
         if (cohort === 'other' && (c.stale || c.cohort !== '新卒')) continue;
         if (filter === 'star' && !state.stars.includes(c.id)) continue;
-        const general = [c.name, c.alias, c.url, c.summary, c.action, c.headline, c.roles].join(' ').normalize('NFKC').toLowerCase().includes(term);
+        const general = [c.name, c.alias, ...(c.id==='falcom' ? ['法尔康','法尔控'] : []), c.url, c.summary, c.action, c.headline, c.roles].join(' ').normalize('NFKC').toLowerCase().includes(term);
         const events = Planner.upcoming(c, now).filter(e =>
             (['all','star'].includes(filter) || e.type === filter) && (general || e.title.toLowerCase().includes(term)));
         if (!events.length && (!general || !['all','star'].includes(filter))) continue;
@@ -116,6 +104,7 @@ function renderTasks() {
     }).join('') || '<p class="blank">' + (tab === 'done' ? '勾选完成的事项会出现在这里。' : '目前没有待办事项。') + '</p>';
 }
 function render() {
+    if (!feed || !state) return;
     now = Planner.jst();
     const day = new Date(now.slice(0,10)).getUTCDay();
     const checked = Planner.jst(new Date(feed.checked));
@@ -152,6 +141,7 @@ function details(c) {
     }).join('');
     show(c.name, `<div class="line"><span>${h(c.alias)}</span>${official(c,'招聘官网')}</div>
         <p>${h(c.summary)}</p>
+        ${c.id==='falcom' ? '<p class="hint">★ 为官网标注积极招聘的职种，具体届别请单独核对。</p><div class="line"><a target="_blank" rel="noopener noreferrer" href="https://www.falcom.co.jp/recruit/jobs/">职种与作品要求 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.falcom.co.jp/recruit/faq/">应聘问答 ↗</a></div>' : ''}
         ${c.roles ? '<p>页面提及 · '+h(c.roles)+'</p>' : ''}
         <p class="hint">${c.checked ? '上次读取 ' + fullDate(Planner.jst(new Date(c.checked))) + ' JST' : '暂无有效快照'}${c.stale ? ' · 本次读取失败，请核对官网' : ''}
         ${c.changed ? '<br>页面最近变动 ' + fullDate(Planner.jst(new Date(c.changed))) : ''}</p>
@@ -330,7 +320,7 @@ function editor(t) {
         save();
         mode('tabs','all');
         $('popup').close();
-        if (!window.JobsAccount?.active()) notice('已保存事项');
+
     };
 }
 function sources() {
@@ -391,43 +381,8 @@ $('tasks').onclick = e => {
     };
 };
 Board.init();
-state = load();
-render();
-window.addEventListener('storage', e => {
-    if (e.key === storageKey && !window.JobsAccount?.active()) { state = load(); render(); }
-});
-// A disk-backed feed can be reloaded without a server or a page refresh.
-async function refresh() {
-    if (document.hidden || $('popup').open) return;
-    if (location.hostname === 'usagisansesu.github.io') {
-        try {
-            const url = 'https://raw.githubusercontent.com/Usagisansesu/usagisansesu.github.io/jobs-data/feed.json';
-            const response = await fetch(url, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(15000)});
-            if (!response.ok) throw Error();
-            const latest = await response.json();
-            if (!Array.isArray(latest.companies) || !latest.companies.length ||
-                latest.companies.some(c => !/^https:\/\//.test(c.url) || !/^[a-z0-9-]+$/.test(c.id) ||
-                    !Array.isArray(c.events))) throw Error();
-            if (latest.checked > feed.checked) feed = latest;
-            render();
-        } catch {
-            $('sync').textContent = dateText(Planner.jst(new Date(feed.checked))) + ' · 使用快照';
-        }
-        return;
-    }
-    const script = document.createElement('script');
-    script.src = 'feed.js?v=' + Date.now();
-    script.onload = () => {
-        script.remove();
-        if (feed.checked !== window.JOBS_FEED.checked) { feed = window.JOBS_FEED; render(); }
-    };
-    script.onerror = () => { script.remove(); $('sync').textContent = '刷新失败，保留上次数据'; };
-    document.head.append(script);
-}
-setInterval(refresh, 600000);
-if (location.hostname === 'usagisansesu.github.io') refresh();
-document.addEventListener('visibilitychange', refresh);
 setInterval(() => {
+    if (!state || !feed || !now || !rows) return;
     const next = Planner.jst();
     if (now.slice(0,10) !== next.slice(0,10) ||
         rows.some(t=>t.at && Planner.expired(t,next)!==Planner.expired(t,now)) || feed.companies.some(c => c.events.some(e =>

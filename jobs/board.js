@@ -118,5 +118,9 @@ const Board = (() => {
             if (btn) edit(list[btn.closest('.companyRow').dataset.index]);
         };
     }
-    return {init,render};
+    function reset() {
+        list = [];
+        filter = 'all';
+    }
+    return {init,render,reset};
 })();

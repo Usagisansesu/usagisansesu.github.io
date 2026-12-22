@@ -4,21 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#e9dfff">
-  <title>28卒 游戏求职手帐 · うさうさ</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>私人手帐 · うさうさ</title>
   <link rel="preload" href="../src/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="pad.svg">
   <link rel="stylesheet" href="../retro.css">
-  <link rel="stylesheet" href="desk.css?v=20261222-board">
-  <script defer src="feed.js?v=20261222-dir"></script>
-  <script defer src="planner.js?v=20261222-board"></script>
+  <link rel="stylesheet" href="desk.css?v=20261223-private">
+  <script defer src="planner.js?v=20261223-private"></script>
   <script defer src="icons.js?v=20261222-dir"></script>
   <script defer src="config.js?v=20261222-1"></script>
-  <script defer src="notebook.js?v=20261222-board"></script>
-  <script defer src="board.js?v=20261222-board"></script>
-  <script defer src="desk.js?v=20261222-board"></script>
-  <script defer src="account.js?v=20261222-board"></script>
+  <script defer src="notebook.js?v=20261223-private"></script>
+  <script defer src="board.js?v=20261223-private"></script>
+  <script defer src="desk.js?v=20261223-private"></script>
+  <script defer src="account.js?v=20261223-private"></script>
 </head>
 <body>
+  <div id="gate">
+    <section class="frame" aria-labelledby="gateTitle">
+      <div class="bar"><h2 id="gateTitle"><img src="pad.svg" width="31" height="25" alt="">私人手帐</h2><span class="stripes"></span>うさうさ</div>
+      <div class="paper">
+        <form id="login" hidden>
+          <label>邮箱<input id="email" type="email" required autocomplete="username"></label>
+          <label>手帐密码<input id="password" type="password" required autocomplete="current-password"></label>
+          <button class="primary">登录</button>
+        </form>
+        <p id="gateStatus" role="status">正在确认访问权限…</p>
+        <div id="gateActions" hidden><button id="retryGate">重新连接</button> <button id="switchAccount">切换账号</button></div>
+      </div>
+    </section>
+  </div>
+  <div id="workspace" hidden>
   <header>
     <div class="wrap top">
       <div class="brand"><img src="pad.svg" width="40" height="30" alt="">うさうさの就活室</div>
@@ -73,7 +89,7 @@
             <button data-mode="done">已完成</button>
           </div>
           <div id="tasks"></div>
-          <div class="foot"><span data-icon="save"></span><span id="storage" role="status">保存在当前浏览器</span><button id="manage">同步设置</button></div>
+          <div class="foot"><span data-icon="save"></span><span id="storage" role="status">正在同步…</span><button id="manage">同步设置</button></div>
         </div>
       </section>
     </div>
@@ -98,6 +114,7 @@
     <div class="paper detail" id="detail"></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
+  </div>
   <noscript>请启用 JavaScript 查看招聘信息和待办清单。</noscript>
 </body>
 </html>

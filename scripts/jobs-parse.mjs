@@ -49,6 +49,16 @@ function nintendo(body, add) {
 }
 
 export function parse(id, body) {
+    if (id==='falcom') {
+        if (!/新卒採用/.test(body) || !/応募作品/.test(body) || !/選考プロセス/.test(body) || !/ゲームプログラマー/.test(body))
+            throw Error('Falcom recruitment layout changed');
+        const confirmed = /(?:2028\s*年(?:度)?\s*(?:新卒|卒|[34]月卒業)|28卒)/.test(body);
+        const roles = ['ゲームデザイナー','ゲームプログラマー','CGデザイナー','サウンドクリエイター','ITエンジニア','企画デザイン','営業・ライセンス','バックオフィス']
+            .filter(name=>body.includes(name)).map(name=>(new RegExp('積極採用中\\s*'+name).test(body)?'★ ':'')+name);
+        const closed = /(?:新卒採用|新卒募集).{0,20}(?:受付終了|募集終了|受付を終了|募集を終了)/.test(body);
+        return {cohort:confirmed?'28卒':'新卒',closed,events:[],roles:roles.join('、'),
+            action:closed?'新卒招聘已结束':confirmed?'核对 28 卒应聘要求':'新卒招聘 · 28 卒日期待确认'};
+    }
     if (!/(?:2028\s*年?(?:度)?\s*(?:新卒|卒|募集|[34]月)|28卒)/.test(body))
         throw Error('No confirmed 2028 cohort');
     const events = [];

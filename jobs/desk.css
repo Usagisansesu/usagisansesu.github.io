@@ -2,6 +2,15 @@
 :root{--violet:#5833ac;--ink:#3c2a69;--edge:#7146c5;--rule:#dbc9f2;--paper:#fffbff;--lav:#f4ebff}
 body{margin:0;color:var(--ink);font-size:17px;min-height:100vh;background-color:#f2eaff;background-image:linear-gradient(#fff7 1px,transparent 1px),linear-gradient(90deg,#fff7 1px,transparent 1px),linear-gradient(#c7edff,#e6ddff 240px,#f6ebff 72%,#fceaff);background-size:24px 24px,24px 24px,100% 100%;background-attachment:fixed}
 .wrap{width:min(1180px,94%);margin:auto}
+[hidden]{display:none!important}
+#gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:18px}
+#gate .frame{width:min(420px,100%)}
+#gate .paper{padding:24px 20px}
+#gate input{margin:5px 0 18px;min-height:42px}
+#gate .primary{width:100%;min-height:42px}
+#gateStatus{color:#70598f;text-align:center;line-height:1.5}
+#gate form:not([hidden])+#gateStatus{margin-top:16px}
+#gateActions{text-align:center;margin-top:16px}
 button,select,input,a{font:inherit;color:inherit;border-radius:0}
 button,select,.primary{border:2px solid var(--edge);background:#fff7ff;box-shadow:inset 2px 2px white,inset -2px -2px #d7baf6;padding:5px 10px;line-height:1.25;color:var(--violet)}
 button,select,input[type=checkbox]{cursor:var(--pixel-link-cursor)}

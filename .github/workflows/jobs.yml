@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: jobs-feed
   cancel-in-progress: false
@@ -18,27 +18,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Check collector and restore last public snapshot
-        run: |
-          node --test scripts/jobs.test.mjs scripts/jobs-directory.test.mjs
-          if [[ -n "$(git ls-remote --heads origin refs/heads/jobs-data)" ]]; then
-            git fetch origin refs/heads/jobs-data:refs/remotes/origin/jobs-data
-            git show origin/jobs-data:feed.json > jobs/feed.json
-          fi
-      - name: Collect public listings
+      - name: Test rules
+        run: node --test --test-reporter=dot scripts/jobs*.test.mjs
+      - name: Read last protected snapshot
+        env:
+          JOBS_FEED_PUBLISHER: ${{ secrets.JOBS_FEED_PUBLISHER }}
+        run: node scripts/jobs-feed.mjs pull
+      - name: Check official recruitment pages
         run: node scripts/update-jobs.mjs --json
-      - name: Publish only feed.json to the data branch
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          parent=()
-          if git show-ref --verify --quiet refs/remotes/origin/jobs-data; then
-            parent=(-p origin/jobs-data)
-          fi
-          blob=$(git hash-object -w jobs/feed.json)
-          tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
-          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Refresh public graduate recruiting listings")
-          git push origin "$commit:refs/heads/jobs-data"
+      - name: Save protected snapshot
+        env:
+          JOBS_FEED_PUBLISHER: ${{ secrets.JOBS_FEED_PUBLISHER }}
+        run: node scripts/jobs-feed.mjs push

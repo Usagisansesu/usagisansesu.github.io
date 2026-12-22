@@ -5,6 +5,19 @@ import { plain } from './jobs-fetch.mjs';
 import Planner from '../jobs/planner.js';
 import Notebook from '../jobs/notebook.js';
 
+test('Falcom accepts graduates but does not imply a dated 2028 application', () => {
+    const text = '選考プロセス 応募作品 新卒採用 成績証明書 積極採用中 ゲームプログラマー CGデザイナー';
+    const result = parse('falcom',text);
+    assert.equal(result.cohort,'新卒');
+    assert.deepEqual(result.events,[]);
+    assert.match(result.roles,/★ ゲームプログラマー/);
+    assert.equal(parse('falcom',text+' 2028年3月卒業見込み').cohort,'28卒');
+    assert.throws(()=>parse('falcom','新卒採用'));
+    const index = Planner.companyIndex([{id:'falcom',name:'日本ファルコム',alias:'Nihon Falcom'}]);
+    for (const name of ['Falcom','法尔康','ファルコム','日本ファルコム'])
+        assert.equal(Planner.suggest(index,name+' ES').company,'falcom');
+});
+
 test('Ignore markup, scripts and unrelated cohorts', () => {
     const body = plain('<script>2028新卒</script><b>２０２７年</b>新卒採用');
     assert.throws(() => parse('sega',body));

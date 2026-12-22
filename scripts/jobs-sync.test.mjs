@@ -1,6 +1,57 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import Notebook from '../jobs/notebook.js';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+test('Private desk stays locked for visitors and other users, opens for owner and clears on logout',async()=>{
+    let event, id, count=0;
+    const nodes = new Map();
+    const $ = key=>{
+        if (!nodes.has(key)) nodes.set(key,{style:{},value:'',children:[],close(){this.open=false;},
+            replaceChildren(){this.innerHTML='';this.textContent='';}});
+        return nodes.get(key);
+    };
+    const company = {id:'falcom',name:'日本ファルコム',url:'https://www.falcom.co.jp/recruit/process/',events:[],summary:'test'};
+    const privateFeed = {checked:'2026-12-22T07:00:00Z',companies:[company]};
+    const saved = Notebook.blank();
+    saved.manual.push({id:'task',title:'private title',at:'',link:{company:'falcom',stage:'',track:''}});
+    const api = {
+        auth:{onAuthStateChange(fn){event=fn;},getUser:async()=>({data:{user:{id}}})},
+        from(table){
+            return {select(){return this;},eq(){return this;},async maybeSingle(){
+                if (table==='jobs_feed') return {data:id==='owner'?{payload:privateFeed}:null};
+                count++;
+                return {data:{notebook:saved,version:'one'}};
+            }};
+        }
+    };
+    const env = vm.createContext({URL,structuredClone,setInterval(){},setTimeout:fn=>fn(),
+        window:{addEventListener(){},JOBS_PROJECT:{url:'https://mock.supabase.co',key:'sb_publishable_mock'},
+            supabase:{createClient:()=>api}},
+        document:{getElementById:$,querySelector:$,querySelectorAll:()=>[],addEventListener(){},
+            createElement:()=>({}),head:{append:script=>script.onload()}}});
+    for(const file of ['planner','icons','notebook','board','desk','account'])
+        vm.runInContext(readFileSync(new URL('../jobs/'+file+'.js',import.meta.url),'utf8'),env);
+    const sign = async value=>{
+        id = value;
+        event(id?'SIGNED_IN':'SIGNED_OUT',id?{user:{id}}:null);
+        await new Promise(resolve=>setImmediate(resolve));
+    };
+    await sign(null);
+    assert.ok($('workspace').hidden);
+    await sign('other');
+    assert.ok($('workspace').hidden);
+    assert.equal(count,0);
+    await sign('owner');
+    assert.equal(count,1);
+    assert.ok(!$('workspace').hidden && !$('account').disabled);
+    assert.match($('cards').innerHTML,/日本ファルコム/);
+    assert.match($('tasks').innerHTML,/private title/);
+    await sign(null);
+    assert.ok($('workspace').hidden);
+    for (const key of ['tasks','cards','companyRows','detail']) assert.equal($(key).innerHTML,'');
+});
 
 // In-memory test double for Supabase's filtered insert/update/select operations.
 function client() {

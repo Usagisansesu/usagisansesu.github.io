@@ -1,11 +1,7 @@
 'use strict';
 window.JobsAccount = ((windowSave) => {
-    const projectKey = 'usagi.jobs.project';
-    const project = window.JOBS_PROJECT;
-    const custom = !project.url;
-    if (custom) {
-        try { Object.assign(project, JSON.parse(localStorage.getItem(projectKey))); } catch {}
-    }
+    const project = window.JOBS_PROJECT || {};
+    let generation = 0, feedRead = 0;
     const valid = ({url,key}) => /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) &&
         /^sb_publishable_[\w-]+$/.test(key);
     let client, user, db, version, last, pending, writing = false, reading = false, retryLinks = false;
@@ -28,21 +24,55 @@ window.JobsAccount = ((windowSave) => {
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }
-    function setLocal() {
-        user = db = last = pending = version = null;
+    function gate(text, mode='wait') {
+        $('workspace').hidden = true;
+        $('gate').hidden = false;
+        $('gateStatus').textContent = text;
+        $('login').hidden = mode!=='login';
+        $('gateActions').hidden = mode!=='retry';
+        $('switchAccount').hidden = !client;
+    }
+    function lock() {
+        generation++;
+        $('popup').close();
+        user = db = last = pending = version = state = feed = now = null;
+        cards = rows = [];
         writing = reading = retryLinks = false;
-        busy(false);
+        busy(true);
         warning();
-        $('account').textContent = '登录同步';
-        status('保存在当前浏览器');
-        state = load();
-        render();
+        for (const id of ['tasks','cards','companyRows','counts','detail','heading','clock','progress','sync','count','pages','result','toast']) $(id).replaceChildren();
+        $('query').value = $('boardQuery').value = $('password').value = $('email').value = '';
+        $('toast').hidden = true;
+        Board.reset();
+        gate('仅手帐所有者可登录。','login');
+    }
+    async function readFeed(id) {
+        const {data,error} = await client.from('jobs_feed').select('payload').eq('owner_id',id).maybeSingle();
+        if (error) throw error;
+        if (!data) return null;
+        const result = data.payload;
+        if (!Number.isFinite(Date.parse(result?.checked)) || !result.companies?.length ||
+            result.companies.some(c=>!/^https:\/\//.test(c.url) || !/^[a-z0-9-]+$/.test(c.id) ||
+                !Array.isArray(c.events))) throw Error('Invalid feed');
+        return result;
     }
     async function pull(force = false) {
         if (!db || writing || reading || (!force && (document.hidden || $('popup').open))) return;
         const target = db, before = version;
         reading = true;
         try {
+            if (!feed || Date.now()-feedRead>=600000 || force) {
+                const freshFeed = await readFeed(user.id);
+                if (db!==target || writing || before!==version) return;
+                if (!freshFeed) {
+                    lock();
+                    gate('此账号没有访问权限。','retry');
+                    return;
+                }
+                feed = freshFeed;
+                feedRead = Date.now();
+                if (last && !$('popup').open) render();
+            }
             const fresh = await target.pull();
             if (target !== db || writing || version !== before || (!force && $('popup').open)) return;
             if (!last || version !== fresh.version || force || retryLinks) {
@@ -50,6 +80,8 @@ window.JobsAccount = ((windowSave) => {
                 version = fresh.version;
                 last = fresh.value;
                 state = structuredClone(last);
+                $('workspace').hidden = false;
+                $('gate').hidden = true;
                 if (Notebook.linkLegacy(state,feed.companies)) {
                     await save(true);
                     return;
@@ -60,27 +92,34 @@ window.JobsAccount = ((windowSave) => {
             if (!pending) warning();
         } catch {
             if (db !== target || writing) return;
+            if (!last) gate('无法读取私人手帐，请检查网络后重试。','retry');
             status('同步失败');
             warning('未能读取云端手帐，请检查网络和项目设置，点击「账号」重试。');
         } finally {
             if (db === target) {
                 reading = false;
-                if (!writing) main.inert = !last;
+                if (!writing) busy(!last);
             }
         }
     }
     async function account(session) {
-        const next = session?.user;
-        if (next?.id === user?.id) return;
-        $('popup').close();
-        setLocal();
-        if (!next) return;
-        user = next;
-        db = Notebook.remote(client,user.id);
-        $('account').textContent = '账号';
-        main.inert = true;
-        status('正在读取云端…');
-        await pull(true);
+        const id = session?.user?.id;
+        if (user && id===user.id && last) return;
+        lock();
+        if (!id) return;
+        gate('正在核对访问权限…');
+        const run = generation;
+        try {
+            const {data,error} = await client.auth.getUser();
+            if (generation!==run) return;
+            if (error || !data.user || id!==data.user.id) throw Error('Invalid user');
+            user = data.user;
+            db = Notebook.remote(client,user.id);
+            $('account').textContent = '账号';
+            await pull(true);
+        } catch {
+            if (generation===run) gate('暂时无法验证账号，请重新连接或切换账号。','retry');
+        }
     }
     async function save(automatic = false) {
         if (!db || !last || writing) return;
@@ -151,11 +190,13 @@ window.JobsAccount = ((windowSave) => {
                 if (user === owner && $('file')) importData(data);
             } catch { if ($('message')) $('message').textContent = '请选择手帐导出的 JSON 文件（最大 1 MB）。'; }
         };
-        if ($('migrate')) $('migrate').onclick = () => importData(load());
+        if ($('migrate')) $('migrate').onclick = () => {
+            try { importData(load()); } catch { $('message').textContent = '无法读取旧版本机清单。'; }
+        };
     }
     const message = '<p id="message" role="alert" class="account-msg"></p>';
     function manage() {
-        if (user) {
+        if (user && last) {
             show('账号与同步', `<p>${h(user.email)}</p>
                 <p class="hint">手机与电脑登录同一账号即可同步。切回页面时自动检查更新，打开页面期间每 20 秒检查一次。</p>
                 ${pending ? '<p>上次修改未保存。刷新或退出前可下载副本。</p><button id="pending">下载未保存的副本</button>' : ''}
@@ -167,69 +208,33 @@ window.JobsAccount = ((windowSave) => {
                 const {error} = await client.auth.signOut({scope:'local'});
                 if (error && $('message')) $('message').textContent = '未能退出，请检查网络后重试。';
             };
-        } else if (client) {
-            show('登录同步', `<form id="login">
-                <label>邮箱<input id="email" type="email" required autocomplete="username"></label>
-                <label>手帐密码<input id="password" type="password" required autocomplete="current-password"></label>
-                <p class="hint">使用手帐账号登录。当前浏览器中的个人记录不会自动上传，可在登录后选择导入。</p>
-                ${message}<button class="primary">登录</button>
-            </form>${controls()}`);
-            $('login').onsubmit = async e => {
-                e.preventDefault();
-                const button = e.target.querySelector('button');
-                button.disabled = true;
-                $('message').textContent = '登录中…';
-                try {
-                    const {error} = await client.auth.signInWithPassword({
-                        email:$('email').value.trim(), password:$('password').value
-                    });
-                    if (error) throw error;
-                } catch {
-                    if ($('message')) $('message').textContent = '登录失败，请检查邮箱、手帐密码和网络。';
-                } finally { button.disabled = false; }
-            };
-        } else {
-            setup();
+            connectControls();
         }
-        connectControls();
-        if (custom && !user && project.url) {
-            const reset = document.createElement('button');
-            reset.textContent = '更换项目';
-            reset.onclick = () => { localStorage.removeItem(projectKey); location.reload(); };
-            $('detail').querySelector('.account-actions').append(reset);
-        }
-    }
-
-    function setup() {
-        const configured = valid(project);
-        show('同步设置', `<p>当前为本机模式。跨设备同步需要连接同一个 Supabase 项目，并使用同一个手帐账号。</p>
-        ${configured ? '<p>登录组件暂不可用，请检查网络后重新加载页面。</p>' : `
-            <p class="hint">项目尚未配置。项目所有者可在 Supabase 执行 <a href="setup.sql" target="_blank" rel="noopener">建表脚本</a> 并创建手帐用户。请只连接自己的项目。</p>
-            <details><summary>在此设备配置项目</summary>
-            <form id="project">
-              <label>Project URL<input type="url" required id="url" placeholder="https://…supabase.co"></label>
-              <label>Publishable key<input required id="key" placeholder="sb_publishable_…" autocomplete="off"></label>
-              <button class="primary">保存并重新加载</button>
-            </form></details>`}
-        ${message}${controls()}`);
-        if ($('project')) $('project').onsubmit = e => {
-            e.preventDefault();
-            const config = {url:$('url').value.trim().replace(/\/$/,''), key:$('key').value.trim()};
-            if (!valid(config)) {
-                $('message').textContent = '请使用项目 URL 和 sb_publishable_ 开头的公开密钥。';
-                return;
-            }
-            localStorage.setItem(projectKey,JSON.stringify(config));
-            location.reload();
-        };
     }
     $('account').onclick = $('manage').onclick = manage;
+    $('retryGate').onclick = () => location.reload();
+    $('switchAccount').onclick = async () => {
+        const {error} = await client.auth.signOut({scope:'local'});
+        if (!error) lock();
+        else gate('暂时无法退出，请检查网络。','retry');
+    };
+    $('login').onsubmit = async e => {
+        e.preventDefault();
+        const submit = e.target.querySelector('button');
+        submit.disabled = true;
+        $('gateStatus').textContent = '正在登录…';
+        try {
+            const {error} = await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+            if (error) throw error;
+        } catch { gate('登录失败，请核对邮箱、密码或网络。','login'); }
+        finally { $('password').value = ''; submit.disabled = false; }
+    };
     if (valid(project)) {
         const sdk = document.createElement('script');
         sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
         sdk.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
         sdk.crossOrigin = 'anonymous';
-        sdk.onerror = () => warning('登录组件加载失败，当前仅使用本机清单。请检查网络并刷新页面。');
+        sdk.onerror = () => gate('登录组件加载失败，请检查网络后重试。','retry');
         sdk.onload = () => {
             client = window.supabase.createClient(project.url, project.key, {
                 auth:{detectSessionInUrl:false, storageKey:'usagi.jobs.auth.' + new URL(project.url).hostname}
@@ -240,9 +245,11 @@ window.JobsAccount = ((windowSave) => {
             });
         };
         document.head.append(sdk);
-    }
+    } else gate('登录服务暂不可用。','retry');
+    window.addEventListener('pagehide',()=>{ $('workspace').hidden=true; });
+    window.addEventListener('pageshow',e=>{ if (e.persisted) location.reload(); });
     setInterval(() => pull(), 20000);
-    document.addEventListener('visibilitychange', () => pull());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { feedRead=0; pull(); } });
     window.addEventListener('online', () => pull());
     return { active: () => !!user, save };
 })(save);

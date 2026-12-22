@@ -33,6 +33,7 @@ const Planner = (() => {
         session:/说明会|説明会|セミナー/
     };
     const aliases = {
+        falcom:['Falcom','法尔康','法尔控','ファルコム','日本Falcom'],
         cc2:['CC2','サイバーコネクトツー'], nintendo:['ニンテンドー'], ncube:['任天堂方块','ニンテンドーキューブ'],
         square:['スクウェア・エニックス','スクエニ','史克威尔'], bandai:['バンダイナムコスタジオ'],
         capcom:['カプコン'], sega:['セガ'], koei:['コーエーテクモ'], konami:['コナミ'],

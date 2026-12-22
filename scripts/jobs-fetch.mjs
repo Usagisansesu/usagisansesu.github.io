@@ -19,9 +19,15 @@ export async function collect(handle) {
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const html = await res.text();
-                await handle(source, plain(html));
+                let body = plain(html);
+                if (source.id==='falcom') {
+                    const roles = await fetch('https://www.falcom.co.jp/recruit/jobs/',{signal:AbortSignal.timeout(18000)});
+                    if (!roles.ok) throw Error('Role list unavailable');
+                    body += ' ' + plain(await roles.text());
+                }
+                await handle(source, body);
             } catch (error) {
-                console.warn(source.id, error.cause?.message || error.message);
+                console.warn('Official page unavailable or layout changed');
             }
         }
     }));
