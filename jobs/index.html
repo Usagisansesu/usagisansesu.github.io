@@ -8,14 +8,15 @@
   <link rel="preload" href="../src/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="pad.svg">
   <link rel="stylesheet" href="../retro.css">
-  <link rel="stylesheet" href="desk.css?v=20261222-links">
+  <link rel="stylesheet" href="desk.css?v=20261222-board">
   <script defer src="feed.js?v=20261222-dir"></script>
-  <script defer src="planner.js?v=20261222-links"></script>
+  <script defer src="planner.js?v=20261222-board"></script>
   <script defer src="icons.js?v=20261222-dir"></script>
   <script defer src="config.js?v=20261222-1"></script>
-  <script defer src="notebook.js?v=20261222-links"></script>
-  <script defer src="desk.js?v=20261222-links"></script>
-  <script defer src="account.js"></script>
+  <script defer src="notebook.js?v=20261222-board"></script>
+  <script defer src="board.js?v=20261222-board"></script>
+  <script defer src="desk.js?v=20261222-board"></script>
+  <script defer src="account.js?v=20261222-board"></script>
 </head>
 <body>
   <header>
@@ -34,7 +35,7 @@
       </div>
       <img src="sky.svg" class="scene" alt="">
     </div>
-    <nav aria-label="面板切换"><a href="#list">招聘动态</a><a href="#todo">我的待办</a></nav>
+    <nav aria-label="面板切换"><a href="#list">招聘动态</a><a href="#todo">我的待办</a><a href="#applications">应募进度</a></nav>
     <div id="warning" role="alert" hidden></div>
     <div class="columns">
       <section class="frame" id="list">
@@ -76,6 +77,20 @@
         </div>
       </section>
     </div>
+    <section id="applications" class="frame" aria-labelledby="boardTitle">
+      <div class="bar">
+        <h2 id="boardTitle"><span data-icon="gem"></span>应募进度</h2>
+        <span class="stripes"></span><button class="primary" id="addCompany">＋ 添加公司</button>
+      </div>
+      <div class="paper">
+        <div class="boardTools">
+          <div class="filters" id="counts" aria-label="按应募状态筛选"></div>
+          <label class="search"><span data-icon="search"></span><input id="boardQuery" type="search" placeholder="搜索公司、备注…" aria-label="搜索应募公司或备注"></label>
+        </div>
+        <div id="companyRows"></div>
+        <p class="hint">自动收录你新建、保留或勾选事项的关联公司。点击状态可修改，合格与落选由你记录。</p>
+      </div>
+    </section>
     <footer>日程均为日本时间（JST），申请条件与截止时间请以厂商官网为准。</footer>
   </main>
   <dialog id="popup" class="frame" aria-labelledby="heading">

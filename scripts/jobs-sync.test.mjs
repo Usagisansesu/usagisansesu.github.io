@@ -77,3 +77,34 @@ test('Reject malformed or unsafe imports', () => {
     }
     assert.throws(()=>Notebook.read({}));
 });
+
+test('Concurrent devices backfill legacy links without overwriting a new outcome, note or check', async () => {
+    const api = client();
+    const laptop = Notebook.remote(api,'owner'), phone = Notebook.remote(api,'owner');
+    const companies = [{id:'cc2',name:'CyberConnect2',events:[]}];
+    const old = {id:'es',at:'2027-02-05',title:'CC2 ES'};
+    await laptop.push({...Notebook.blank(),manual:[old]},null);
+    const stale = await laptop.pull(), current = await phone.pull();
+    current.value.done.es = old;
+    current.value.manual.push({id:'appt',title:'面试',timeKind:'normal',at:'2027-03-01T14:35'});
+    current.value.applications.push({id:'cc2',name:'CyberConnect2',status:'passed',note:'等待面试'});
+    await phone.push(current.value,current.version);
+    Notebook.linkLegacy(stale.value,companies);
+    await assert.rejects(laptop.push(stale.value,stale.version),/conflict/);
+    const fresh = await laptop.pull();
+    assert.ok(Notebook.linkLegacy(fresh.value,companies));
+    await laptop.push(fresh.value,fresh.version);
+    const synced = (await phone.pull()).value;
+    assert.equal(synced.done.es.link.company,'cc2');
+    assert.deepEqual(synced.done.es,synced.manual[0]);
+    assert.equal(synced.manual[1].timeKind,'normal');
+    assert.equal(synced.manual[1].at,'2027-03-01T14:35');
+    assert.deepEqual(synced.applications,current.value.applications);
+    assert.deepEqual(Notebook.merge(Notebook.blank(),JSON.parse(JSON.stringify(synced))),synced);
+    const backup = structuredClone(synced);
+    backup.applications[0].status='rejected';
+    assert.deepEqual(Notebook.merge(synced,backup),synced);
+    backup.applications[0].status='invalid';
+    assert.throws(()=>Notebook.read(backup));
+    assert.throws(()=>Notebook.read({...Notebook.blank(),manual:[{...old,timeKind:'bad'}]}));
+});

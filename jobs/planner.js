@@ -7,12 +7,28 @@ const Planner = (() => {
         entry:'预报名', application:'ES / 申请材料', portfolio:'作品提交',
         test:'适性测验', interview:'面试', offer:'内定', session:'说明会'
     });
+    const statuses = Object.freeze({
+        preparing:'准备中', applying:'应募中', waiting:'等待结果',
+        passed:'已合格', offered:'已内定', rejected:'已落选', withdrawn:'已放弃'
+    });
+    // Preserve overdue warnings on older dated tasks. Newly created personal
+    // tasks always store their explicit choice, even when the date is empty.
+    function timeKind(row) {
+        if (row.timeKind) return row.timeKind;
+        return row.type ? (row.type==='截止' ? 'deadline' : 'normal') : 'deadline';
+    }
+    function timing(row, now, done) {
+        if (!row.at) return {label:'',urgent:false};
+        if (timeKind(row)==='normal') return {label:'日程',urgent:false};
+        const late = !done && expired(row,now);
+        return {label:late?'已逾期':'截止',urgent:late || (!done && row.at.startsWith(now.slice(0,10)))};
+    }
     const patterns = {
         entry:/预报名|预注册|プレエントリー|マイページ登録|my\s*page\s*注册|pre[- ]?entry/i,
         application:/(?:^|[^a-z])es(?![a-z])|entry[\s-]*sheet|エントリーシート|申请材料|応募書類|履历书|履歴書/i,
         portfolio:/作品(?:集|提交|提出)|(?:提交|上传|提出).{0,5}作品|ポートフォリオ|portfolio/i,
         test:/[适適]性(?:测验|测试|检查|检査|検査|試験|テスト|測驗)|网测|笔试|筆記試験|ウェブテスト|web[\s-]*(?:テスト|test|测试)|(?:^|[^a-z])(?:spi[23]?|玉手箱|tg[- ]?web)(?![a-z])/i,
-        interview:/面试|面接|interview/i,
+        interview:/面试|面接|interview|(?:^|[^另全方背对])[一二三四初终]面(?:$|[\s，。！、·]|通知|准备|时间|结果)/i,
         offer:/内定|内々定|(?:^|[^a-z])offer(?![a-z])/i,
         session:/说明会|説明会|セミナー/
     };
@@ -26,7 +42,7 @@ const Planner = (() => {
     // Use the actual employer's name, never the shared recruitment platform.
     function companyIndex(companies) {
         return companies.map(c=>{
-            const names = [c.name,...(aliases[c.id] || [])];
+            const names = [c.name,...(Object.hasOwn(aliases,c.id) ? aliases[c.id] : [])];
             if (/^(万代南梦宫|バンダイナムコ)/.test(c.name)) names.push('万代南梦宫','バンダイナムコ','Bandai Namco');
             if (c.alias && !c.directory && !['cc2','ncube'].includes(c.id)) names.push(c.alias);
             if (c.directory && c.alias) {
@@ -97,6 +113,41 @@ const Planner = (() => {
         if (row.link?.company && row.link.stage) return row.link;
         return step(row.id);
     }
+    function directory(companies, state) {
+        const known = new Set(companies.map(c=>c.id));
+        return companies.concat((state.applications || []).filter(a=>!known.has(a.id) && a.status!=='hidden')
+            .map(a=>({id:a.id,name:a.name,events:[]})));
+    }
+    // Only deliberate selections count. A date displayed by the public feed
+    // alone says nothing about whether the user applied.
+    function board(companies, state) {
+        const all = new Map(companies.map(c=>[c.id,c.name]));
+        const records = new Map((state.applications || []).map(a=>[a.id,a]));
+        const tasks = new Map();
+        for (const row of new Map([...state.manual,...Object.values(state.done)].map(t=>[t.id,t])).values()) {
+            const id = row.company || row.link?.company;
+            if (!id || state.hidden.includes(row.id)) continue;
+            if (!tasks.has(id)) tasks.set(id,[]);
+            tasks.get(id).push(row);
+        }
+        const list = [];
+        for (const id of new Set([...tasks.keys(),...records.keys()])) {
+            const record = records.get(id);
+            if (record?.status==='hidden') continue;
+            const items = tasks.get(id) || [];
+            const pending = items.filter(t=>!state.done[t.id]).sort((a,b)=>(a.at||'z').localeCompare(b.at||'z'));
+            const active = items.some(t=>{
+                const stage = linkedStep(t)?.stage;
+                return ['test','interview','offer'].includes(stage) || (stage==='application' && state.done[t.id]);
+            });
+            const status = record?.status || 'auto', inferred = active?'applying':'preparing';
+            const next = pending[0];
+            list.push({id,name:all.get(id) || record?.name || id,status,note:record?.note || '',inferred,
+                current:status==='auto' ? inferred : status,
+                next, total:items.length, completed:items.length-pending.length});
+        }
+        return list.sort((a,b)=>(a.next?.at||'z').localeCompare(b.next?.at||'z') || a.name.localeCompare(b.name,'zh'));
+    }
     function matchesEvent(row, id, broad=false) {
         if (row.id === id) return true;
         if (row.link?.stage==='session' && row.link.company && row.at) {
@@ -149,6 +200,7 @@ const Planner = (() => {
             Number(!!state.done[a.id]) - Number(!!state.done[b.id]) ||
             (a.at || (a.company ? 'z' : '')).localeCompare(b.at || (b.company ? 'z' : '')));
     }
-    return { jst, expired, key, sameStep, upcoming, tasks, stages, companyIndex, search, suggest, tracks, matchesEvent };
+    return { jst, expired, key, sameStep, upcoming, tasks, stages, companyIndex, search, suggest, tracks, matchesEvent,
+        directory, statuses, board, timing, timeKind, compact };
 })();
 if (typeof module !== 'undefined') module.exports = Planner;

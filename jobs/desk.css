@@ -130,6 +130,56 @@ form input{margin-top:5px}
 #employers button{display:block;width:100%;text-align:left;border:0;box-shadow:none;min-height:40px;background:white;overflow-wrap:anywhere}
 #employers button:hover,#employers button:focus-visible{background:#f0e6ff}
 #matchHint{font-size:15px;line-height:1.35}
+.schedule{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px}
+.schedule label{min-width:0;margin:0}
+#edit .schedule input,#edit .schedule select{padding:4px}
+#timeHint{font-size:15px;margin:7px 0 12px}
+#applications{margin-top:24px}
+#addCompany{font-size:16px}
+.boardTools,.companyName,#nameResults{display:flex;align-items:center;gap:8px}
+.boardTools{padding:15px 0;border-bottom:2px solid var(--rule);flex-wrap:wrap;justify-content:space-between}
+.boardTools .filters{border:0;padding:0}
+.boardTools .search{flex:1 1 215px;max-width:320px}
+#companyRows{max-height:500px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b998ee #f2eaff}
+.companyRow{display:grid;align-items:center;gap:16px;grid-template-columns:minmax(140px,1.1fr) 165px minmax(180px,2.1fr) auto;padding:14px 3px;border-bottom:1px dashed #d5bdeb;overflow-wrap:anywhere}
+.companyRow:hover{background:#faf3ff}
+.companyName{font-size:18px;color:#402775;min-width:0}
+.companyRow select{min-width:0;width:100%;box-shadow:none}
+.companyRow [data-status=applying]{background:#e3f4ff;color:#215793;border-color:#86b6e8}
+.companyRow [data-status=waiting]{background:#fff4d3;color:#814810;border-color:#dca84b}
+.companyRow [data-status=passed],.companyRow [data-status=offered]{background:#d9faed;color:#136755;border-color:#75c4ab}
+.companyRow [data-status=rejected]{background:#ffe6f0;color:#9e2f5e;border-color:#dc94b3}
+.companyRow [data-status=withdrawn]{background:#f0eff4;color:#565368;border-color:#aeabc5}
+.companyInfo{display:grid;gap:4px;color:#70598f;font-size:16px;line-height:1.4}
+.boardNote{color:var(--ink);white-space:pre-wrap}
+#applications .hint{padding:12px 0;line-height:1.5;font-size:15px}
+#companyForm select,#companyForm textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:var(--ink)}
+#companyForm textarea{border:2px solid var(--edge);resize:vertical;padding:8px;background:white}
+#companyForm .primary{margin-left:auto}
+#nameResults{flex-wrap:wrap;font-size:15px;max-height:126px;overflow:auto}
+#nameResults:not(:empty){margin:-5px 0 12px}
+#nameResults button{text-align:left;overflow-wrap:anywhere}
+@media(max-width:760px){
+ #applications{margin-top:15px}
+ .companyRow{grid-template-columns:minmax(0,1fr) 153px;gap:10px 6px}
+ .companyRow button{justify-self:end;grid-column:2}
+ .companyName{font-size:16px}
+ .companyInfo{grid-column:1/-1;grid-row:2;display:block;padding-right:60px;min-height:34px;align-content:center;font-size:15px}
+ .companyRow button{grid-row:2;font-size:15px}
+ .boardNote{display:block;margin-top:3px}
+ .boardTools .search{max-width:none}
+ .boardTools{padding:10px 0}
+ .companyRow select{padding:4px}
+}
+@media(max-width:485px){
+ .schedule{grid-template-columns:1.3fr 1fr}
+ .schedule label:first-child{grid-column:1/-1}
+ #companyForm .line{gap:5px}
+ #companyForm button{padding-inline:6px}
+ .companyName svg{display:none}
+ .companyRow select{font-size:15px}
+ nav a{font-size:15px;white-space:nowrap}
+}
 @media(max-width:1060px){
  .columns{gap:15px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
  .paper{padding-inline:12px}.filters{gap:6px}.filters button{padding-inline:8px}

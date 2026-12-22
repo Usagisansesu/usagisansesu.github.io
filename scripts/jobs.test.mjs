@@ -163,3 +163,73 @@ test('Manual sessions can only suppress the same company and day', () => {
     assert.ok(!Planner.matchesEvent(row,'a/2027-01-11/美术说明会'));
     assert.ok(!Planner.matchesEvent(row,'b/2027-01-10/美术说明会'));
 });
+
+test('Backfill both copies of legacy tasks, preserving checks and explicit choices', () => {
+    const companies = [{id:'nintendo',name:'任天堂',checked:'ok',events:[{at:'2027-04-01',title:'提交 ES'}]},
+        {id:'cc2',name:'CyberConnect2',events:[]}];
+    const checked = {id:'old',title:'任天堂 ＥＳ',at:'2027-01-01'};
+    const cleared = {id:'clear',title:'CC2 面接',at:'',link:{company:'',stage:'',track:''}};
+    const saved = {id:'pin',title:'任天堂 ES',at:'',company:'nintendo'};
+    const state = Notebook.read({stars:['cc2'],hidden:['hidden'],manual:[
+        checked, {id:'next',title:'任天堂 适性测验',at:'2027-01-23'},cleared,saved,
+        {id:'ambiguous',title:'任天堂 和 CC2 二面'}, {id:'unknown',title:'整理日历'}
+    ],done:{old:checked,extra:{id:'extra',title:'CC2 作品集'}}});
+    assert.ok(Notebook.linkLegacy(state,companies));
+    assert.deepEqual(Object.keys(state.done),['old','extra']);
+    assert.deepEqual(state.done.old,{...checked,link:{company:'nintendo',stage:'application',track:''}});
+    assert.deepEqual(state.manual[0],state.done.old);
+    assert.equal(state.manual[1].link.stage,'test');
+    assert.deepEqual(state.manual[2],cleared);
+    assert.deepEqual(state.manual[3],saved);
+    assert.deepEqual(state.manual[4].link,{company:'',stage:'interview',track:''});
+    assert.equal(state.manual[5].link,undefined);
+    assert.equal(state.done.extra.link.stage,'portfolio');
+    const snapshot = structuredClone(state);
+    assert.equal(Notebook.linkLegacy(state,companies),false);
+    assert.deepEqual(state,snapshot);
+    const rows = Planner.tasks(companies,state,'2026-12-22');
+    assert.ok(!rows.some(t=>t.title==='提交 ES'));
+    assert.equal(rows.find(t=>t.id==='next').at,'2027-01-23');
+});
+
+test('Normal appointments stay neutral and JST deadlines expire after the chosen minute or day', () => {
+    const old = {at:'2027-01-25'}, due = {at:'2027-01-25T15:40',timeKind:'deadline'};
+    assert.deepEqual(Planner.timing({...due,timeKind:'normal'},'2027-02-01',false),{label:'日程',urgent:false});
+    assert.deepEqual(Planner.timing(due,'2027-01-25T15:40',false),{label:'截止',urgent:true});
+    assert.equal(Planner.timing(due,'2027-01-25T15:41',false).label,'已逾期');
+    assert.equal(Planner.timing(old,'2027-01-25T23:59',false).label,'截止');
+    assert.equal(Planner.timing(old,'2027-01-26T00:00',false).label,'已逾期');
+    assert.deepEqual(Planner.timing(due,'2027-01-26',true),{label:'截止',urgent:false});
+    assert.equal(Planner.timeKind({type:'说明会'}),'normal');
+    assert.equal(Planner.timeKind({type:'截止'}),'deadline');
+});
+
+test('Application board counts only personal records and honors explicit results and removals', () => {
+    const companies = [{id:'nintendo',name:'任天堂',checked:'ok',events:[{title:'ES',at:'2027-01-01'}]}];
+    const state = Notebook.blank();
+    state.stars.push('nintendo');
+    assert.equal(Planner.tasks(companies,state,'2026-12-22').length,1);
+    const board = () => Planner.board(companies,Notebook.read(state));
+    assert.deepEqual(board(),[]);
+    const item = {id:'mine',title:'任天堂 ES',at:'2027-01-01',link:{company:'nintendo',stage:'application',track:''}};
+    state.manual.push(item);
+    assert.equal(board()[0].current,'preparing');
+    state.done.mine = item;
+    assert.equal(board()[0].current,'applying');
+    assert.equal(board()[0].total,1);
+    assert.equal(board()[0].completed,1);
+    const record = {id:'nintendo',name:'任天堂',status:'passed',note:'笔试已合格'};
+    state.applications.push(record,{id:'custom-a',name:'星月游戏',status:'waiting',note:'下周联络'});
+    state.manual.push({id:'check',company:'nintendo',at:'2027-01-20',title:'确认邮件'});
+    assert.equal(board()[0].current,'passed');
+    assert.equal(board()[0].next.id,'check');
+    assert.equal(board()[0].total,2);
+    const index = Planner.companyIndex(Planner.directory(companies,state));
+    assert.equal(Planner.suggest(index,'星月游戏 ES').company,'custom-a');
+    record.status = 'rejected';
+    assert.equal(board()[0].current,'rejected');
+    record.status = 'hidden';
+    assert.deepEqual(board().map(a=>a.id),['custom-a']);
+    assert.equal(state.done.mine.title,item.title);
+    assert.equal(Notebook.read(state).manual.length,2);
+});

@@ -16,8 +16,12 @@ function warn() {
     $('storage').textContent = '未保存';
 }
 function load() {
-    try { return JSON.parse(localStorage.getItem(storageKey)) || empty(); }
-    catch { warn(); return empty(); }
+    let data;
+    try {
+        data = Notebook.read(JSON.parse(localStorage.getItem(storageKey)) || empty());
+        if (Notebook.linkLegacy(data,feed.companies)) localStorage.setItem(storageKey,JSON.stringify(data));
+    } catch { warn(); }
+    return data || empty();
 }
 function save() {
     if (window.JobsAccount?.active()) return JobsAccount.save();
@@ -33,6 +37,11 @@ function notice(text) {
 }
 function company(id) {
     return feed.companies.find(c => c.id === id);
+}
+function linkedCompany(id) {
+    if (!id) return;
+    const saved = state.applications.find(a=>a.id===id);
+    return company(id) || (saved && {id,name:saved.name,events:[]});
 }
 function official(c, label = '') {
     return `<a class="external" href="${h(c.url)}" target="_blank" rel="noopener noreferrer" title="${h(c.name)} 招聘官网" aria-label="${h(c.name)} 招聘官网">${label}${icon('link')}</a>`;
@@ -92,16 +101,16 @@ function renderTasks() {
     $('tasks').innerHTML = rows.map((t,i) => {
         const checked = !!state.done[t.id];
         if (tab !== 'all' && checked !== (tab === 'done')) return '';
-        const c = company(t.company || t.link?.company);
+        const c = t.company ? company(t.company) : linkedCompany(t.link?.company);
         const context = [c?.name,Planner.stages[t.link?.stage],t.link?.track].filter(Boolean).map(h).join(' · ');
         const pinned = t.company && !checked && state.manual.some(row => row.id === t.id);
         const latest = pinned && c?.events.find(e => Planner.sameStep(Planner.key(c,e),t.id));
         const retention = pinned ? ' · 已保留' + (latest && latest.at !== t.at ? ' · 官网改为 ' + h(fullDate(latest.at)) : '') : '';
-        const late = t.at && Planner.expired(t, now) && !checked;
-        const when = t.at ? (late ? '已过期 ' : '') + (t.at.slice(0,4) === now.slice(0,4) ? dateLabel(t.at) : fullDate(t.at)) : '未设日期';
+        const timing = Planner.timing(t,now,checked);
+        const when = t.at ? timing.label + ' ' + (t.at.slice(0,4) === now.slice(0,4) ? dateLabel(t.at) : fullDate(t.at)) : '未设日期';
         return `<div class="task ${checked ? 'done' : ''}" data-row="${i}">
           <input type="checkbox" aria-label="${h(c && !t.title.includes(c.name) ? c.name + ' ' + t.title : t.title)}" ${checked?'checked':''}>
-          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${context ? context + ' <i></i> ' : ''}<time class="${late || t.at?.startsWith(now.slice(0,10)) ? 'urgent' : ''}">${when}</time>${retention}${c?.stale ? ' · 需核对' : ''}</span></button>
+          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${context ? context + ' <i></i> ' : ''}<time class="${timing.urgent ? 'urgent' : ''}">${when}</time>${retention}${c?.stale ? ' · 需核对' : ''}</span></button>
           <button class="remove" title="移除事项" aria-label="移除 ${h(t.title)}">×</button>
         </div>`;
     }).join('') || '<p class="blank">' + (tab === 'done' ? '勾选完成的事项会出现在这里。' : '目前没有待办事项。') + '</p>';
@@ -115,6 +124,7 @@ function render() {
     $('sync').textContent = (checked.slice(0,10) === now.slice(0,10) ? '今日 ' + checked.slice(11) : fullDate(checked)) + ' 检查';
     renderCards();
     renderTasks();
+    Board.render();
 }
 function mode(id, value) {
     for (const btn of $(id).children) btn.setAttribute('aria-pressed', String(btn.dataset.mode === value));
@@ -161,11 +171,11 @@ function details(c) {
 }
 
 function setupSelection(t) {
-    const index = Planner.companyIndex(feed.companies);
+    const index = Planner.companyIndex(Planner.directory(feed.companies,state));
     const title = $('title'), field = $('employer'), options = $('employers'), stage = $('stage'), track = $('track');
     let selected = t?.link?.company || '', fixedCompany = !!t?.link, fixedStage = !!t?.link;
     let previous = '', guess;
-    const display = () => company(selected)?.name || (selected ? '已移出名单的厂商' : '');
+    const display = () => linkedCompany(selected)?.name || (selected ? '已移出名单的厂商' : '');
     function update() {
         const key = selected + '/' + stage.value;
         if (key !== previous) {
@@ -286,17 +296,33 @@ function editor(t) {
           <label id="trackRow" hidden>岗位 / 批次（选填）<select id="track"></select></label>
           <small id="trackHint" class="hint" hidden>选择批次后，完成 ES 时可匹配同批次已公布的网测。</small>
         </div>
-        <label>日期（选填 · 日本时间）<input id="due" type="date" min="2020-01-01" max="2099-12-31"></label>
+        <div class="schedule">
+          <label>时间类型<select id="timeKind"><option value="normal">普通时间</option><option value="deadline">截止时间</option></select></label>
+          <label>日期<input id="due" type="date" min="2020-01-01" max="2099-12-31"></label>
+          <label>时刻（选填）<input id="hour" type="time"></label>
+        </div>
+        <p id="timeHint" class="hint"></p>
         <button class="primary">保存事项</button>
     </form>`);
     $('title').value = t?.title || '';
-    $('due').value = t?.at || '';
+    $('timeKind').value = t?.at || t?.timeKind ? Planner.timeKind(t) : 'normal';
+    $('due').value = t?.at?.slice(0,10) || '';
+    $('hour').value = t?.at?.slice(11,16) || '';
+    const updateTime = () => {
+        $('due').required = !!$('hour').value || $('timeKind').value==='deadline';
+        $('timeHint').textContent = $('timeKind').value==='deadline' ?
+            '日本时间 · 请填写日期，未填时刻时以当天结束为限。' : '日本时间 · 普通日程不会标为逾期。';
+    };
+    $('timeKind').onchange = $('hour').oninput = updateTime;
+    updateTime();
     const selection = setupSelection(t);
     $('title').focus();
     $('edit').onsubmit = e => {
         e.preventDefault();
         if (!$('title').value.trim()) return $('title').focus();
-        const item = { id:t?.id || crypto.randomUUID(), title:$('title').value.trim(), at:$('due').value, link:selection() };
+        const at = $('due').value + ($('hour').value ? 'T'+$('hour').value : '');
+        const item = { id:t?.id || crypto.randomUUID(), title:$('title').value.trim(), at,
+            timeKind:$('timeKind').value, link:selection() };
         const index = state.manual.findIndex(a => a.id === item.id);
         if (index>=0) state.manual[index] = item;
         else state.manual.unshift(item);
@@ -364,6 +390,7 @@ $('tasks').onclick = e => {
         save();
     };
 };
+Board.init();
 state = load();
 render();
 window.addEventListener('storage', e => {
@@ -402,6 +429,7 @@ if (location.hostname === 'usagisansesu.github.io') refresh();
 document.addEventListener('visibilitychange', refresh);
 setInterval(() => {
     const next = Planner.jst();
-    if (now.slice(0,10) !== next.slice(0,10) || feed.companies.some(c => c.events.some(e =>
+    if (now.slice(0,10) !== next.slice(0,10) ||
+        rows.some(t=>t.at && Planner.expired(t,next)!==Planner.expired(t,now)) || feed.companies.some(c => c.events.some(e =>
         Planner.expired(e,next) !== Planner.expired(e,now)))) render();
 }, 30000);

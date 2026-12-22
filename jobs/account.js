@@ -8,7 +8,7 @@ window.JobsAccount = ((windowSave) => {
     }
     const valid = ({url,key}) => /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) &&
         /^sb_publishable_[\w-]+$/.test(key);
-    let client, user, db, version, last, pending, writing = false, reading = false;
+    let client, user, db, version, last, pending, writing = false, reading = false, retryLinks = false;
     const main = document.querySelector('main');
     const status = text => { $('storage').textContent = text; };
     function busy(value) {
@@ -30,7 +30,7 @@ window.JobsAccount = ((windowSave) => {
     }
     function setLocal() {
         user = db = last = pending = version = null;
-        writing = reading = false;
+        writing = reading = retryLinks = false;
         busy(false);
         warning();
         $('account').textContent = '登录同步';
@@ -45,10 +45,15 @@ window.JobsAccount = ((windowSave) => {
         try {
             const fresh = await target.pull();
             if (target !== db || writing || version !== before || (!force && $('popup').open)) return;
-            if (!last || version !== fresh.version || force) {
+            if (!last || version !== fresh.version || force || retryLinks) {
+                retryLinks = false;
                 version = fresh.version;
                 last = fresh.value;
                 state = structuredClone(last);
+                if (Notebook.linkLegacy(state,feed.companies)) {
+                    await save(true);
+                    return;
+                }
                 render();
             }
             status('已同步 · ' + Planner.jst().slice(11));
@@ -77,7 +82,7 @@ window.JobsAccount = ((windowSave) => {
         status('正在读取云端…');
         await pull(true);
     }
-    async function save() {
+    async function save(automatic = false) {
         if (!db || !last || writing) return;
         const target = db, candidate = structuredClone(state);
         writing = true;
@@ -93,6 +98,13 @@ window.JobsAccount = ((windowSave) => {
             if (!pending) warning();
         } catch (err) {
             if (target !== db) return;
+            if (automatic) {
+                // Retry against a fresh version, never against the stale copy.
+                retryLinks = true;
+                status('关联待同步');
+                warning('旧事项的关联暂未保存，稍后会重新读取云端并重试。');
+                return;
+            }
             pending = candidate;
             state = structuredClone(last);
             render();
@@ -109,12 +121,13 @@ window.JobsAccount = ((windowSave) => {
     }
     function importData(data) {
         const incoming = Notebook.read(data);
-        const count = incoming.manual.length + Object.keys(incoming.done).length + incoming.hidden.length + incoming.stars.length;
-        show('确认导入', `<p>共 ${count} 条记录，包含个人事项、勾选、隐藏和关注。只补充缺少的记录，重名的自建事项可能有不同编号。</p>
+        const count = incoming.manual.length + Object.keys(incoming.done).length + incoming.hidden.length + incoming.stars.length + incoming.applications.length;
+        show('确认导入', `<p>共 ${count} 条记录，包含个人事项、勾选、隐藏、关注和应募进度。只补充缺少的记录，重名的自建事项可能有不同编号。</p>
             <p>导入到 ${user ? h(user.email) : '当前浏览器'}。</p>
             <button id="confirm-import" class="primary">确认合并</button>`);
         $('confirm-import').onclick = () => {
             state = Notebook.merge(state, incoming);
+            Notebook.linkLegacy(state,feed.companies);
             $('popup').close();
             windowSave();
         };
