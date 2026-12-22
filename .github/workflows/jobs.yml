@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - name: Check collector and restore last public snapshot
         run: |
-          node --test scripts/jobs.test.mjs
+          node --test scripts/jobs.test.mjs scripts/jobs-directory.test.mjs
           if [[ -n "$(git ls-remote --heads origin refs/heads/jobs-data)" ]]; then
             git fetch origin refs/heads/jobs-data:refs/remotes/origin/jobs-data
             git show origin/jobs-data:feed.json > jobs/feed.json

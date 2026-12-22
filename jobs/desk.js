@@ -41,11 +41,14 @@ function dateLabel(at) {
     return at.startsWith(now.slice(0,10)) ? '今天' + (at.length > 10 ? ' ' + at.slice(11) : '') : dateText(at);
 }
 function renderCards() {
-    const term = $('query').value.trim().toLowerCase();
+    const term = $('query').value.normalize('NFKC').trim().toLowerCase();
+    const cohort = $('cohort')?.value || 'all';
     cards = [];
     for (const c of feed.companies) {
+        if (cohort === '28' && (c.stale || !c.checked || c.cohort === '新卒')) continue;
+        if (cohort === 'other' && (c.stale || c.cohort !== '新卒')) continue;
         if (filter === 'star' && !state.stars.includes(c.id)) continue;
-        const general = [c.name, c.alias, c.summary, c.action, c.headline, c.roles].join(' ').toLowerCase().includes(term);
+        const general = [c.name, c.alias, c.url, c.summary, c.action, c.headline, c.roles].join(' ').normalize('NFKC').toLowerCase().includes(term);
         const events = Planner.upcoming(c, now).filter(e =>
             (['all','star'].includes(filter) || e.type === filter) && (general || e.title.toLowerCase().includes(term)));
         if (!events.length && (!general || !['all','star'].includes(filter))) continue;
@@ -55,24 +58,29 @@ function renderCards() {
     cards.sort(({c:a,event:x},{c:b,event:y}) => {
         if (order === 'name') return a.name.localeCompare(b.name, 'zh');
         if (order === 'change' && a.changed !== b.changed) return (b.changed || '').localeCompare(a.changed || '');
-        return (x?.at || 'z').localeCompare(y?.at || 'z') || Number(!!a.stale) - Number(!!b.stale);
+        return (x?.at || 'z').localeCompare(y?.at || 'z') || Number(!!a.stale) - Number(!!b.stale) ||
+            Number(a.cohort === '新卒') - Number(b.cohort === '新卒');
     });
     const pages = Math.ceil(cards.length / pageSize);
     page = Math.min(page, pages || 1);
     $('result').textContent = cards.length + ' 家';
     $('cards').innerHTML = cards.slice((page-1)*pageSize, page*pageSize).map(({c,event}) => {
         const star = state.stars.includes(c.id);
-        const type = c.stale ? '待核对' : c.closed ? '已结束' : event?.type || (c.id === 'koei' && c.action.includes('实习') ? '实习' : '招聘简章');
+        const type = c.stale ? '待核对' : c.closed ? '已结束' : event?.type || c.cohort || (c.id === 'koei' && c.action.includes('实习') ? '实习' : '招聘简章');
+        const symbol = symbols[c.id] || ['heart','gem','flower','star','alien','mushroom'][c.id.charCodeAt(c.id.length-1)%6];
         const title = event?.title || c.action;
         const updated = c.changed && Planner.jst(new Date(c.changed)).startsWith(now.slice(0,10));
         return `<article class="entry" data-id="${h(c.id)}">
-          <button class="info"><span class="symbol ${symbols[c.id]}">${icon(symbols[c.id])}</span>
+          <button class="info"><span class="symbol ${symbol}">${icon(symbol)}</span>
           <span class="desc"><strong>${h(c.name)}${updated ? '<small>变动</small>' : ''}</strong><span>${h(title)}</span></span>
           <span class="timing"><span class="tag" data-type="${h(type)}">${h(type)}</span>${event ? '<time>' + h(dateLabel(event.at)) + '</time>' : ''}</span></button>
           <button class="star" aria-pressed="${star}" title="${star ? '取消关注' : '关注'}${h(c.name)}">${icon('star')}</button>
           ${official(c)}</article>`;
     }).join('') || '<p class="blank">' + (filter === 'star' ? '点亮厂商右侧的星星，在这里查看关注的厂商。' : '没有匹配的招聘信息，试试其他筛选条件。') + '</p>';
-    $('pages').innerHTML = Array.from({length:pages},(_,i)=>`<button aria-pressed="${i+1===page}">${i+1}</button>`).join('');
+    const first = Math.max(1, Math.min(page - 1, pages - 2));
+    const visible = new Set([1,first,first+1,first+2,pages]);
+    $('pages').innerHTML = [...visible].filter(n=>n<=pages && n>0).map(n=>
+        `<button aria-label="第 ${n} 页，共 ${pages} 页" aria-pressed="${n===page}">${n}</button>`).join('');
     $('prev').disabled = page === 1;
     $('next').disabled = page >= pages;
 }
@@ -181,6 +189,7 @@ for (const id of ['filters','tabs']) $(id).onclick = e => {
     if (btn) mode(id, btn.dataset.mode);
 };
 $('query').oninput = $('sort').onchange = () => { page = 1; renderCards(); };
+if ($('cohort')) $('cohort').onchange = $('sort').onchange;
 $('prev').onclick = () => { page--; renderCards(); };
 $('next').onclick = () => { page++; renderCards(); };
 $('pages').onclick = e => { if (e.target.matches('button')) { page = +e.target.textContent; renderCards(); } };

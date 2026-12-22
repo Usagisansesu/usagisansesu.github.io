@@ -16,5 +16,5 @@ const icon = (() => {
         link: [[ink,'M2 3h5v2H4v7h7V9h2v5H2zM9 1h6v6h-2V5h-1v1h-1v1h-1v1H9v1H8v1H6V8h1V7h1V6h1V5h1V4h1V3H9z']]
     };
     return name => '<svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">' +
-        shapes[name].map(([fill, d]) => '<path fill="' + fill + '" d="' + d + '"/>').join('') + '</svg>';
+        (shapes[name] || shapes.gem).map(([fill, d]) => '<path fill="' + fill + '" d="' + d + '"/>').join('') + '</svg>';
 })();

@@ -161,6 +161,17 @@ form input{margin-top:5px}
  .filters button{font-size:13px;padding-inline:3px}
 }
 #account{background:#ffdaef;font-size:16px;white-space:nowrap}
+.tools select{padding-inline:5px}
+.tag[data-type="28卒"]{background:#d7f9e8;color:#235b53}
+.tag[data-type="新卒"]{background:#f2ecff;color:#665286}
+.choice,.line{overflow-wrap:anywhere}
+@media(max-width:540px){
+ .tools{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0}
+ .tools .search{grid-column:1/-1}
+ .tools select{width:100%;height:34px}
+ .pager,#pages{gap:4px}
+ .pager button{width:clamp(26px,8vw,32px)}
+}
 #manage{font-size:14px;padding:3px 6px;border-width:1px}
 .account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .detail .account-actions a{display:inline-block;text-decoration:underline}

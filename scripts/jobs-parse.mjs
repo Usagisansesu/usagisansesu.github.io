@@ -58,6 +58,32 @@ export function parse(id, body) {
     }
     let action = '查看 28 卒招聘简章';
     switch (id) {
+        case 'ganbarion': {
+            const section = body.split('2028年卒新卒採用について')[1]?.split('2027年卒新卒採用について')[0];
+            const match = section?.match(/応募受付締切は\s*(2027年\d+月\d+日)/);
+            if (!match) throw Error('Ganbarion deadline missing');
+            add(dates(match[1])[0],'截止','早期招聘 · 提交申请材料');
+            break;
+        }
+        case 'ncube': {
+            for (const [,role,period] of body.matchAll(/(ゲーム開発プログラマー|ゲームプランナー|3Dエフェクトデザイナー)[^■]{0,42}?応募期間\s*:\s*(20\d\d年\d+月\d+日\s*[~〜]\s*20\d\d年\d+月\d+日)/g)) {
+                const [start,at] = dates(period);
+                const label = {'ゲーム開発プログラマー':'游戏程序','ゲームプランナー':'游戏企划','3Dエフェクトデザイナー':'3D 特效设计'}[role];
+                add(at,'截止',label+' · 提交申请材料',start);
+            }
+            if (!events.length) throw Error('Nintendo Cube schedule missing');
+            break;
+        }
+        case 'cc2': {
+            const section = body.match(/2028年3月卒業見込みの学生の方(.{1,500}?)(?=2027年3月卒業見込み|既卒者|説明会・セミナー|$)/)?.[1];
+            if (!section) throw Error('CC2 graduation section missing');
+            for (const [,round,date] of section.matchAll(/([一二三四五1-5]次|最終)募集締切\s*[:：]?\s*(20\d\d年\s*\d+月\s*\d+日(?:\s*\(.\))?(?:\s*\d+:\d+)?)/g)) {
+                add(dates(date)[0], '截止', round + '募集 · 提交申请材料');
+            }
+            if (!events.length && !/受付終了|募集を終了|随時|通年/.test(section)) throw Error('CC2 deadline changed');
+            action = '查看各职种的申请材料与作品要求';
+            break;
+        }
         case 'nintendo':
             nintendo(body, add);
             break;
