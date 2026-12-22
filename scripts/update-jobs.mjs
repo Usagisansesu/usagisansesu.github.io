@@ -13,7 +13,15 @@ const previous = await readFile(target, 'utf8').catch(error => {
     if (error.code === 'ENOENT') return json ? readFile(new URL('feed.js', target), 'utf8') : '';
     throw error;
 });
-const old = previous ? JSON.parse(previous.replace(/^window\.JOBS_FEED = /, '').trim().replace(/;$/, '')).companies : [];
+const decode = text => JSON.parse(text.replace(/^window\.JOBS_FEED = /, '').trim().replace(/;$/, '')).companies;
+const old = previous ? decode(previous) : [];
+// A studio reachable from Japan can still reject requests from a hosted runner.
+// Seed missing entries only; newer daily records always take priority.
+if (json) {
+    const bundled = decode(await readFile(new URL('feed.js',target),'utf8'));
+    const known = new Set(old.map(c=>c.id));
+    old.push(...bundled.filter(c=>!known.has(c.id)));
+}
 const checked = new Date().toISOString();
 const updated = new Map();
 const directory = discover(old,checked);
