@@ -233,6 +233,41 @@ form input{margin-top:5px}
  .filters button{font-size:13px;padding-inline:3px}
 }
 #account{background:#ffdaef;font-size:16px;white-space:nowrap}
+#bulletins{background:#fff2ce;display:flex;align-items:center;gap:6px;font-size:16px;white-space:nowrap}
+#bulletins:hover{background:#ffe6a1}
+.issue{font-size:16px;color:#6b4e99;margin-bottom:10px}
+.dailyStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;text-align:center;margin-bottom:14px}
+.dailyStats div{color:#654197;background:#f2eaff;border:1px solid #ccaaf2;box-shadow:inset 2px 2px white;font-size:15px;padding:6px 1px}
+.dailyStats div:nth-child(3){background:#dff8f2;border-color:#8dd9c9;color:#23645c}
+.dailyStats div:nth-child(4){background:#ffe9f5;border-color:#eca1c6;color:#963867}
+.dailyStats b{display:block;font-size:24px;font-weight:400;line-height:1.2}
+.daily h3{font-size:18px;color:#5833ac;font-weight:400;background:#f3e9ff;padding:4px 8px;margin:15px 0 0;border-left:4px solid #9b72df}
+.daily ul{list-style:none;margin:0;padding:0}
+.daily li{display:grid;gap:3px;padding:10px 5px;border-bottom:1px dashed #dbc9f2}
+.daily li span,.daily details p,.daily small,.issueRow small,.issueRow span+span{font-size:15px;color:#6a528d}
+.daily details{border-bottom:1px dashed #dbc9f2}
+.daily summary{cursor:pointer;padding:8px 0;color:var(--violet)}
+.daily small{display:block;margin-top:12px}
+.daily .quiet{background:#ecf8ff;padding:8px;color:#435486}
+.newsActions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:15px}
+.newsActions:empty{display:none}
+.newsActions button{min-height:38px;font-size:16px}
+.issueRow{display:grid;text-align:left;gap:4px;width:100%;margin-bottom:9px;background:#f6f0ff;border:1px solid #b18ce6;padding:10px 12px}
+.issueRow span:first-child{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+@media(max-width:810px){
+ .top{gap:8px}#clock svg{display:none}
+}
+@media(max-width:620px){
+ #bulletins{font-size:14px;padding:4px}#bulletins svg{display:none}
+ .top{gap:5px}
+}
+@media(max-width:440px){
+ .brand img{display:none}.dailyStats div{font-size:14px}
+}
+@media(max-width:380px){
+ .brand{font-size:0}.brand img{display:block}
+ .dailyStats{gap:3px}.dailyStats div{font-size:13px}
+}
 .tools select{padding-inline:5px}
 .tag[data-type="28卒"]{background:#d7f9e8;color:#235b53}
 .tag[data-type="新卒"]{background:#f2ecff;color:#665286}

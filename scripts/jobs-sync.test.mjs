@@ -8,7 +8,7 @@ test('Private desk stays locked for visitors and other users, opens for owner an
     let event, id, count=0;
     const nodes = new Map();
     const $ = key=>{
-        if (!nodes.has(key)) nodes.set(key,{style:{},value:'',children:[],close(){this.open=false;},
+        if (!nodes.has(key)) nodes.set(key,{style:{},value:'',children:[],addEventListener(){},close(){this.open=false;},
             replaceChildren(){this.innerHTML='';this.textContent='';}});
         return nodes.get(key);
     };
@@ -31,7 +31,7 @@ test('Private desk stays locked for visitors and other users, opens for owner an
             supabase:{createClient:()=>api}},
         document:{getElementById:$,querySelector:$,querySelectorAll:()=>[],addEventListener(){},
             createElement:()=>({}),head:{append:script=>script.onload()}}});
-    for(const file of ['planner','icons','notebook','board','desk','account'])
+    for(const file of ['planner','icons','notebook','board','desk','bulletins','account'])
         vm.runInContext(readFileSync(new URL('../jobs/'+file+'.js',import.meta.url),'utf8'),env);
     const sign = async value=>{
         id = value;

@@ -10,14 +10,15 @@
   <link rel="preload" href="../src/fonts/fusion-pixel/fusion-pixel-12px-proportional-zh_hans.otf.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="pad.svg">
   <link rel="stylesheet" href="../retro.css">
-  <link rel="stylesheet" href="desk.css?v=20261223-private">
+  <link rel="stylesheet" href="desk.css?v=20261223-news">
   <script defer src="planner.js?v=20261223-private"></script>
   <script defer src="icons.js?v=20261222-dir"></script>
   <script defer src="config.js?v=20261222-1"></script>
   <script defer src="notebook.js?v=20261223-private"></script>
   <script defer src="board.js?v=20261223-private"></script>
   <script defer src="desk.js?v=20261223-private"></script>
-  <script defer src="account.js?v=20261223-private"></script>
+  <script defer src="bulletins.js?v=20261223-news"></script>
+  <script defer src="account.js?v=20261223-news"></script>
 </head>
 <body>
   <div id="gate">
@@ -39,6 +40,7 @@
     <div class="wrap top">
       <div class="brand"><img src="pad.svg" width="40" height="30" alt="">うさうさの就活室</div>
       <span id="clock"></span>
+      <button id="bulletins" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#633caa" d="M7 1h2v2h3v2h1v5h2v3H1v-3h2V5h1V3h3zM6 13h4v2H6z"/><path fill="#ffce57" d="M5 4h6v2h1v5H4V6h1zM2 11h12v1H2z"/><path fill="#fff6d2" d="M6 5h2v1H6zM5 6h1v3H5z"/></svg>公告栏</button>
       <button id="sources"><span data-icon="database"></span>数据源</button>
       <button id="account">登录同步</button>
     </div>

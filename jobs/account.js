@@ -10,6 +10,7 @@ window.JobsAccount = ((windowSave) => {
     function busy(value) {
         main.inert = value;
         $('account').disabled = value;
+        $('bulletins').disabled = value;
         $('sources').disabled = value;
     }
     function warning(text = '') {
@@ -44,6 +45,7 @@ window.JobsAccount = ((windowSave) => {
         $('query').value = $('boardQuery').value = $('password').value = $('email').value = '';
         $('toast').hidden = true;
         Board.reset();
+        Bulletins.reset();
         gate('仅手帐所有者可登录。','login');
     }
     async function readFeed(id) {
@@ -99,6 +101,7 @@ window.JobsAccount = ((windowSave) => {
             if (db === target) {
                 reading = false;
                 if (!writing) busy(!last);
+                if (last && feed && !writing) Bulletins.check(feed.checked);
             }
         }
     }
@@ -115,6 +118,7 @@ window.JobsAccount = ((windowSave) => {
             if (error || !data.user || id!==data.user.id) throw Error('Invalid user');
             user = data.user;
             db = Notebook.remote(client,user.id);
+            Bulletins.connect(client,user.id);
             $('account').textContent = '账号';
             await pull(true);
         } catch {
