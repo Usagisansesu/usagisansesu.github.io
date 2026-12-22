@@ -92,15 +92,16 @@ function renderTasks() {
     $('tasks').innerHTML = rows.map((t,i) => {
         const checked = !!state.done[t.id];
         if (tab !== 'all' && checked !== (tab === 'done')) return '';
-        const c = company(t.company);
+        const c = company(t.company || t.link?.company);
+        const context = [c?.name,Planner.stages[t.link?.stage],t.link?.track].filter(Boolean).map(h).join(' · ');
         const pinned = t.company && !checked && state.manual.some(row => row.id === t.id);
         const latest = pinned && c?.events.find(e => Planner.sameStep(Planner.key(c,e),t.id));
         const retention = pinned ? ' · 已保留' + (latest && latest.at !== t.at ? ' · 官网改为 ' + h(fullDate(latest.at)) : '') : '';
         const late = t.at && Planner.expired(t, now) && !checked;
         const when = t.at ? (late ? '已过期 ' : '') + (t.at.slice(0,4) === now.slice(0,4) ? dateLabel(t.at) : fullDate(t.at)) : '未设日期';
         return `<div class="task ${checked ? 'done' : ''}" data-row="${i}">
-          <input type="checkbox" aria-label="${h((c?.name || '') + ' ' + t.title)}" ${checked?'checked':''}>
-          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${c ? h(c.name) + ' <i></i> ' : ''}<time class="${late || t.at?.startsWith(now.slice(0,10)) ? 'urgent' : ''}">${when}</time>${retention}${c?.stale ? ' · 需核对' : ''}</span></button>
+          <input type="checkbox" aria-label="${h(c && !t.title.includes(c.name) ? c.name + ' ' + t.title : t.title)}" ${checked?'checked':''}>
+          <button class="tasktext"><span>${h(t.title)}</span><span class="meta">${context ? context + ' <i></i> ' : ''}<time class="${late || t.at?.startsWith(now.slice(0,10)) ? 'urgent' : ''}">${when}</time>${retention}${c?.stale ? ' · 需核对' : ''}</span></button>
           <button class="remove" title="移除事项" aria-label="移除 ${h(t.title)}">×</button>
         </div>`;
     }).join('') || '<p class="blank">' + (tab === 'done' ? '勾选完成的事项会出现在这里。' : '目前没有待办事项。') + '</p>';
@@ -131,7 +132,7 @@ function details(c) {
     const review = { title:c.action, id:c.id+'/review/'+(c.revision || 'manual'), company:c.id };
     const choices = [...events.map(e => ({...e, id:Planner.key(c,e), company:c.id})), review];
     const buttons = choices.map((t,i) => {
-        const saved = rows.find(row => Planner.sameStep(row.id,t.id));
+        const saved = rows.find(row => Planner.matchesEvent(row,t.id));
         const done = saved && state.done[saved.id];
         const pinned = saved && state.manual.some(row => row.id === saved.id);
         const label = done ? '已完成' : pinned ? '已保留' : saved ? '保留事项' : '＋ 加入';
@@ -159,20 +160,145 @@ function details(c) {
     });
 }
 
+function setupSelection(t) {
+    const index = Planner.companyIndex(feed.companies);
+    const title = $('title'), field = $('employer'), options = $('employers'), stage = $('stage'), track = $('track');
+    let selected = t?.link?.company || '', fixedCompany = !!t?.link, fixedStage = !!t?.link;
+    let previous = '', guess;
+    const display = () => company(selected)?.name || (selected ? '已移出名单的厂商' : '');
+    function update() {
+        const key = selected + '/' + stage.value;
+        if (key !== previous) {
+            const tracks = Planner.tracks(company(selected),stage.value);
+            const original = t?.link;
+            const keep = original?.company===selected && original.stage===stage.value ? original.track : '';
+            if (keep && !tracks.some(x=>x.value===keep)) tracks.push({value:keep,label:keep});
+            track.innerHTML = '<option value="">不指定岗位或批次</option>' +
+                tracks.map(x=>`<option value="${h(x.value)}">${h(x.label)}</option>`).join('');
+            track.value = keep;
+            $('trackRow').hidden = !tracks.length;
+            $('trackHint').hidden = !tracks.length || stage.value!=='application' ||
+                !Planner.tracks(company(selected),'test').length;
+            previous = key;
+        }
+        let hint = '选填，可按标题自动识别';
+        if (guess?.ambiguousCompany && !fixedCompany) hint = '标题含多个厂商，请选择一家';
+        else if (guess?.ambiguousStage && !fixedStage) hint = '标题含多个阶段，请选择一个';
+        else if (selected && stage.value) hint = (fixedCompany || fixedStage ? '已关联' : '已自动识别') +
+            (stage.value==='application' ? ' · 勾选后不再自动添加该厂商的 ES' : ' · 可手动修改');
+        else if (selected || stage.value) hint = selected ? '可选填选考阶段' : '可搜索并关联厂商';
+        $('matchHint').textContent = hint;
+    }
+    function recognize() {
+        guess = Planner.suggest(index,title.value);
+        if (!fixedCompany) {
+            selected = guess.company;
+            field.value = display();
+            field.setCustomValidity('');
+        }
+        if (!fixedStage) stage.value = guess.stage;
+        update();
+    }
+    function closeList() {
+        options.hidden = true;
+        field.setAttribute('aria-expanded','false');
+    }
+    function choose(id) {
+        fixedCompany = true;
+        selected = id;
+        field.value = display();
+        field.setCustomValidity('');
+        closeList();
+        update();
+    }
+    function suggestCompanies() {
+        const matches = Planner.search(index,field.value);
+        options.innerHTML = matches.map(c=>`<button type="button" data-company="${h(c.id)}">${h(c.name)}</button>`).join('') ||
+            '<span class="hint">没有匹配的厂商，可清空后保存</span>';
+        options.hidden = false;
+        field.setAttribute('aria-expanded','true');
+        return matches;
+    }
+    title.oninput = recognize;
+    $('recognize').onclick = () => {
+        fixedCompany = fixedStage = false;
+        recognize();
+    };
+    stage.onchange = () => { fixedStage = true; update(); };
+    field.onfocus = () => { field.select(); suggestCompanies(); };
+    field.oninput = () => {
+        fixedCompany = true;
+        const matches = suggestCompanies();
+        const exact = matches.find(c=>c.name===field.value.trim());
+        selected = exact?.id || (matches.length===1 ? matches[0].id : '');
+        field.setCustomValidity(!selected && field.value.trim() ? '请选择列表中的厂商，或清空此栏。' : '');
+        update();
+    };
+    field.onkeydown = e => {
+        if (e.isComposing) return;
+        if (e.key==='ArrowDown') {
+            e.preventDefault();
+            if (options.hidden) suggestCompanies();
+            options.querySelector('button')?.focus();
+        } else if (e.key==='Enter' && !options.hidden) {
+            e.preventDefault();
+            if (selected) choose(selected);
+            else options.querySelector('button')?.focus();
+        }
+    };
+    options.onmousedown = e => { if (e.target.closest('button')) e.preventDefault(); };
+    options.onclick = e => {
+        const btn = e.target.closest('[data-company]');
+        if (btn) choose(btn.dataset.company);
+    };
+    options.onkeydown = e => {
+        if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+            e.preventDefault();
+            const dst = e.key==='ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling || field;
+            dst?.focus();
+        }
+    };
+    $('companyPicker').onfocusout = e => {
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        if (selected) field.value = display();
+        closeList();
+    };
+    $('clearCompany').onclick = () => choose('');
+    field.value = display();
+    stage.value = t?.link?.stage || '';
+    recognize();
+    return () => ({company:selected,stage:stage.value,track:track.value});
+}
 function editor(t) {
     show(t ? '编辑事项' : '新建事项', `<form id="edit">
-        <label>事项名称<input id="title" maxlength="100" placeholder="例：整理游戏作品集" required autofocus></label>
+        <label>事项名称<input id="title" maxlength="100" placeholder="例如 任天堂 ES、CC2 适性测验" required autofocus></label>
+        <div class="link-panel">
+          <div class="line"><span class="hint" id="matchHint" aria-live="polite"></span><button type="button" id="recognize">重新识别</button></div>
+          <div id="companyPicker">
+            <label for="employer">关联公司</label>
+            <div class="line"><input type="search" id="employer" autocomplete="off" placeholder="搜索公司名称或简称" aria-controls="employers" aria-expanded="false">
+            <button type="button" id="clearCompany" aria-label="清除关联公司">清除</button></div>
+            <div id="employers" hidden></div>
+          </div>
+          <label>选考阶段<select id="stage"><option value="">未指定</option>
+            ${Object.entries(Planner.stages).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}
+          </select></label>
+          <label id="trackRow" hidden>岗位 / 批次（选填）<select id="track"></select></label>
+          <small id="trackHint" class="hint" hidden>选择批次后，完成 ES 时可匹配同批次已公布的网测。</small>
+        </div>
         <label>日期（选填 · 日本时间）<input id="due" type="date" min="2020-01-01" max="2099-12-31"></label>
         <button class="primary">保存事项</button>
     </form>`);
     $('title').value = t?.title || '';
     $('due').value = t?.at || '';
+    const selection = setupSelection(t);
     $('title').focus();
     $('edit').onsubmit = e => {
         e.preventDefault();
         if (!$('title').value.trim()) return $('title').focus();
-        const item = { id:t?.id || crypto.randomUUID(), title:$('title').value.trim(), at:$('due').value };
-        if (t) state.manual[state.manual.findIndex(a => a.id === t.id)] = item;
+        const item = { id:t?.id || crypto.randomUUID(), title:$('title').value.trim(), at:$('due').value, link:selection() };
+        const index = state.manual.findIndex(a => a.id === item.id);
+        if (index>=0) state.manual[index] = item;
         else state.manual.unshift(item);
         if (state.done[item.id]) state.done[item.id] = item;
         save();

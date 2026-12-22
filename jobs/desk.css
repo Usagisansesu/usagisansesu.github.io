@@ -117,6 +117,19 @@ dialog .bar,.choice,.line{justify-content:space-between}
 .choice button{white-space:nowrap;font-size:16px}
 form label,form input{display:block;width:100%;margin-bottom:16px}
 form input{margin-top:5px}
+#edit .link-panel{border:1px solid #cdb5ef;background:#f6f0ff;padding:10px 12px;margin:0 0 12px}
+#edit .link-panel label{margin:7px 0 0}
+#edit [hidden]{display:none}
+#edit .line{gap:8px}
+#edit .line button{flex:none;font-size:15px;padding:5px 8px}
+#edit input,#edit select{width:100%;min-width:0;height:40px;margin:3px 0 0;font-size:16px;background:white}
+#edit #title,#edit #due{margin-bottom:0}
+#edit .primary{width:100%;min-height:42px}
+#companyPicker{position:relative}
+#employers{position:absolute;z-index:2;left:0;right:0;top:100%;padding:4px;max-height:min(170px,27vh);overflow:auto;overscroll-behavior:contain;border:2px solid var(--edge);background:white;box-shadow:3px 3px #d6bafa}
+#employers button{display:block;width:100%;text-align:left;border:0;box-shadow:none;min-height:40px;background:white;overflow-wrap:anywhere}
+#employers button:hover,#employers button:focus-visible{background:#f0e6ff}
+#matchHint{font-size:15px;line-height:1.35}
 @media(max-width:1060px){
  .columns{gap:15px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
  .paper{padding-inline:12px}.filters{gap:6px}.filters button{padding-inline:8px}

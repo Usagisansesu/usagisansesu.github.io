@@ -36,7 +36,8 @@ function client() {
 test('Separate accounts, concurrent first save, phone checkmark and stale overwrite', async () => {
     const api = client();
     const pc = Notebook.remote(api,'owner'), phone = Notebook.remote(api,'owner');
-    const item = { id:'sample', title:'适性测验', at:'2027-01-02' };
+    const item = { id:'sample', title:'适性测验', at:'2027-01-02',
+        link:{company:'nintendo',stage:'test',track:'理工类第1轮'} };
     const initial = await pc.pull();
     initial.value.manual.push(item);
     const revision = await pc.push(initial.value, initial.version);
@@ -69,5 +70,10 @@ test('Reject malformed or unsafe imports', () => {
     assert.throws(()=>Notebook.read(example));
     example.manual[0] = {title:'oops',id:'safe',at:'<img>'};
     assert.throws(()=>Notebook.read(example));
+    for (const link of [null, {company:'a',stage:'unknown',track:''},
+        {company:'',stage:'test',track:'1'}, {company:'a',stage:'constructor',track:''}]) {
+        example.manual[0] = {title:'oops',id:'safe',link};
+        assert.throws(()=>Notebook.read(example));
+    }
     assert.throws(()=>Notebook.read({}));
 });

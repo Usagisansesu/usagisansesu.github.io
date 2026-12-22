@@ -98,3 +98,68 @@ test('Dismissal follows a delayed application but leaves other companies, rounds
     assert.equal(Planner.sameStep(state.hidden[0],'a/2027-01-20/理工类第 2 轮 · 提交 ES'),false);
     assert.equal(Planner.sameStep('a/2027-01-10/说明会','a/2027-01-11/说明会'),false);
 });
+
+test('Recognize aliases and stages without guessing between employers or stages', () => {
+    const index = Planner.companyIndex([
+        {id:'nintendo',name:'任天堂',alias:'Nintendo'},
+        {id:'ncube',name:'Nintendo Cube',alias:'ニンテンドーキューブ 任天堂'},
+        {id:'cc2',name:'CyberConnect2'}, {id:'cygames',name:'Cygames'},
+        {id:'bandai',name:'万代南梦宫工作室'}, {id:'ent',name:'バンダイナムコエンターテインメント'}
+    ]);
+    const suggest = title => Planner.suggest(index,title);
+    for (const [title,company,stage] of [
+        ['提交任天堂的ＥＳ','nintendo','application'], ['cc2ES','cc2','application'],
+        ['サイバーコネクトツー エントリーシート','cc2','application'],
+        ['Cyber Connect 2 适性测验','cc2','test'], ['CC2 適性検査','cc2','test'],
+        ['Nintendo Cube SPI3','ncube','test'], ['ニンテンドーキューブ 面接','ncube','interview'],
+        ['Nintendo pre-entry','nintendo','entry'], ['任天堂 作品集','nintendo','portfolio'],
+        ['CC2 内々定','cc2','offer'], ['Cygames','cygames',''], ['整理 notes','',''],
+        ['万代南梦宫工作室 説明会','bandai','session']
+    ]) assert.deepEqual(suggest(title),{company,stage,ambiguousCompany:false,ambiguousStage:false},title);
+    for (const title of ['CC2 和任天堂 ES','Nintendo Cube 和 Nintendo ES','万代南梦宫 ES']) {
+        assert.equal(suggest(title).ambiguousCompany,true,title);
+        assert.equal(suggest(title).company,'');
+    }
+    assert.equal(suggest('任天堂 ES 和面试').stage,'');
+    assert.equal(suggest('任天堂 ES 和面试').ambiguousStage,true);
+    assert.deepEqual(Planner.search(index,'ＣＣ２').map(c=>c.id),['cc2']);
+});
+
+test('Manual ES blocks duplicates across reschedules and protects personal next steps', () => {
+    const c = {id:'nintendo',checked:'ok',events:[
+        {title:'理工类第 1 轮 · 提交 ES',at:'2027-01-07'},
+        {title:'管理营业第 1 轮 · 确认录像面试与网测',at:'2027-01-10'},
+        {title:'理工类第１轮 · 确认录像面试与网测',at:'2027-01-12'}
+    ]};
+    const state = Notebook.blank();
+    const tasks = () => Planner.tasks([c],Notebook.read(state),'2027-01-01');
+    const item = {id:'mine',title:'任天堂 ES',at:'2027-01-05'};
+    state.manual.push(item);
+    assert.equal(tasks().length,2); // no retroactive inference
+    item.link = {company:c.id,stage:'application',track:''};
+    assert.deepEqual(tasks(),[item]);
+    state.done.mine = item;
+    c.events[0].at = '2027-01-09';
+    assert.deepEqual(tasks(),[item]); // no guessed test round
+    assert.equal(Planner.tasks([{...c,id:'other'}],state,'2027-01-01').length,2);
+    const [track] = Planner.tracks(c,'application');
+    assert.equal(track.label,'理工类第 1 轮');
+    item.link.track = track.value;
+    assert.equal(Planner.matchesEvent(item,Planner.key(c,c.events[0])),true);
+    assert.deepEqual(tasks().map(t=>t.title),[c.events[2].title,item.title]);
+    const next = {id:'next',title:'按邮件完成适性测验',at:'2027-01-11',link:{company:c.id,stage:'test',track:''}};
+    state.manual.push(next);
+    c.events[2].at = '2027-01-16';
+    assert.deepEqual(tasks(),[next,item]);
+    state.done.next = next;
+    assert.deepEqual(tasks(),[item,next]);
+    c.events = [];
+    assert.deepEqual(tasks(),[item,next]);
+});
+
+test('Manual sessions can only suppress the same company and day', () => {
+    const row = {id:'my-event',title:'线上说明会',at:'2027-01-10',link:{company:'a',stage:'session',track:''}};
+    assert.ok(Planner.matchesEvent(row,'a/2027-01-10T12:00/美术说明会'));
+    assert.ok(!Planner.matchesEvent(row,'a/2027-01-11/美术说明会'));
+    assert.ok(!Planner.matchesEvent(row,'b/2027-01-10/美术说明会'));
+});
